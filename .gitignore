@@ -1,0 +1,20 @@
+﻿
+# Power BI files pending privacy review
+*.pbix
+*.pbit
+**/Dataset/
+**/.pbi/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Temporary files
+*.tmp
+*.bak
+__pycache__/
+node_modules/
