@@ -1,12 +1,24 @@
-﻿# Abrar Hussain | Business Intelligence & Data Analytics
+# Abrar Hussain | Supply Chain & Inventory Analyst — Power BI Portfolio
 
-### Turning Data into Business Decisions
+### Turning retail data into availability, stock and planning decisions
 
-Data Analytics and Business Intelligence professional
-specializing in retail, supply chain, logistics,
-inventory optimization and demand planning.
+Supply Chain & Inventory Analyst with retail experience across 40+ stores,
+specializing in inventory control, demand planning, allocation &
+replenishment, logistics analytics and Power BI / BI reporting
+(Power BI, DAX, SQL, Excel, Python).
 
-Based in Italy | Open to professional opportunities
+**Live portfolio:** https://abrar-hussain510.github.io/Power-BI-Portfolio/
+**LinkedIn:** https://www.linkedin.com/in/abrar-hussain-3a75a0312/
+**Email:** abrardogar024@gmail.com
+
+## For recruiters
+
+| | |
+|---|---|
+| Target roles | Supply Chain Analyst · Inventory Analyst · Demand & Supply Planner · Allocation & Replenishment Planner · Power BI / BI Analyst |
+| Location | Based in Cressa (Novara), Italy — open to relocate anywhere in Italy |
+| Availability | Immediate · Authorized to work in Italy · On-site, hybrid or remote |
+| Languages | English fluent · Italian A2, improving · Urdu native · Hindi advanced |
 
 ---
 
@@ -17,7 +29,10 @@ Based in Italy | Open to professional opportunities
 | Inventory Shrinkage Reduction | 50% |
 | Damages Reduction | 90% |
 | Reporting Time Reduction | 40% |
+| Stockout Reduction | 18% |
 | Retail Operations Coverage | 40+ Stores |
+
+*Professional results reported from prior employment; separate from simulated portfolio outcomes.*
 
 ---
 
@@ -86,16 +101,17 @@ container utilization analysis.
 | Healthcare Analytics | In preparation |
 | Oil and Gas Analytics | In preparation |
 | HR Analytics | In preparation |
-| Agent Abrar - AI Assistant | In preparation |
+| Agent Abrar - AI Assistant | Prototype in development (see live portfolio) |
+| Merchandising & Assortment Planning | Available (see live portfolio) |
 
 ---
 
 ## Profilo Professionale - Italiano
 
-Professionista specializzato in Business Intelligence
-e Data Analytics, con esperienza nel settore retail,
-nella gestione delle scorte, nella logistica e
-nell'ottimizzazione della supply chain.
+Analista supply chain e inventario con esperienza retail
+in oltre 40 negozi: controllo delle scorte, pianificazione
+della domanda, allocation & replenishment, logistica e
+reportistica Power BI / BI.
 
 ### Competenze
 
@@ -107,7 +123,10 @@ nell'ottimizzazione della supply chain.
 - Automazione della reportistica
 - Intelligenza artificiale applicata ai dati
 
-Disponibile per opportunita professionali in Italia.
+Basato a Cressa (Novara), autorizzato a lavorare in Italia,
+disponibilità immediata e disponibilità a trasferirsi ovunque
+in Italia. Inglese fluente; italiano A2 in miglioramento.
+Portfolio: https://abrar-hussain510.github.io/Power-BI-Portfolio/
 
 ---
 
