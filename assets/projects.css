@@ -1,0 +1,20 @@
+.px-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.px-tabs button{border-radius:999px;padding:10px 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.px-tabs button[aria-selected=true]{background:linear-gradient(90deg,#4f46e5,#9333ea);color:#fff;border-color:transparent}
+.px-pane{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px}
+.px-pane .skill{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;transform:none!important}
+.px-pane .skill h3{font-size:27px;margin-bottom:12px}.px-pane .skill .btn{display:inline-block;margin-top:18px}
+.px-demo{border:1px solid var(--line);border-radius:20px;padding:18px;background:#00000022;min-width:0}
+.px-demo small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
+.px-chat{height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.px-msg{max-width:92%;padding:10px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:14px;line-height:1.5}
+.px-msg.me{align-self:flex-end;background:#4f46e5;color:#fff;border:0}
+.px-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.px-chips button{font:inherit;font-size:13px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.px-chips button:hover,.px-chips button.on{border-color:var(--accent);color:var(--accent)}
+.px-bar{display:grid;grid-template-columns:118px 1fr 58px;gap:8px;align-items:center;font-size:12px;margin-top:7px}
+.px-bar i{display:block;height:15px;border-radius:6px;background:linear-gradient(90deg,#4f46e5,#22d3ee);transition:width .5s}
+.px-big{font-size:44px;font-weight:750;letter-spacing:-.04em;color:var(--accent);line-height:1.1}
+.px-demo input[type=range]{width:100%;accent-color:#7c3aed;margin:16px 0 6px;height:34px}
+.px-shot{width:100%;border-radius:12px;display:block;aspect-ratio:16/10;object-fit:contain;background:#0006}
+@media(max-width:800px){.px-pane{grid-template-columns:minmax(0,1fr);padding:18px;gap:20px}}
