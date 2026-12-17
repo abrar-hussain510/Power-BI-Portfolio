@@ -56,53 +56,12 @@ replenishment, logistics analytics and Power BI / BI reporting
 
 ## Featured Projects
 
-### 01 | Logistics Intelligence & Freight Optimization
-
-Advanced logistics analytics and strategic
-transportation decision support.
-
-[![Logistics Dashboard](04-Logistics-Analytics/Screenshots/01-Logistics-Overview.png)](04-Logistics-Analytics/README.md)
-
-**Key capabilities:**
-
-- Logistics cost analysis
-- Air-to-sea transportation simulation
-- Shipment consolidation
-- Carrier rate negotiation
-- Dynamic what-if analysis
-
-[Explore the complete project](04-Logistics-Analytics/README.md)
-
----
-
-### 02 | Shipment Consolidation Simulator
-
-Interactive LCL-to-FCL optimization and
-container utilization analysis.
-
-[![Consolidation Simulator](04-Logistics-Analytics/Screenshots/03-Consolidation-Simulator.png)](04-Logistics-Analytics/README.md)
-
-[Explore the simulation](04-Logistics-Analytics/README.md)
-
----
-
-## Portfolio Roadmap
-
-| Project | Status |
+| Project | What it shows |
 |---|---|
-| Logistics Intelligence | Available |
-| Shipment Consolidation | Available |
-| Retail Sales Analytics | In preparation |
-| Inventory Optimization | In preparation |
-| Fashion Demand Planning | In preparation |
-| Warehouse Performance | In preparation |
-| Supply Chain Analytics | In preparation |
-| Buying and Merchandising | In preparation |
-| Healthcare Analytics | In preparation |
-| Oil and Gas Analytics | In preparation |
-| HR Analytics | In preparation |
-| Agent Abrar - AI Assistant | Prototype in development (see live portfolio) |
-| Merchandising & Assortment Planning | Available (see live portfolio) |
+| [Retail AI Assistant](https://abrar-hussain510.github.io/Power-BI-Portfolio/case-retail-assistant.html) | SQL Server, Power BI, n8n and a Telegram assistant, with a 30-second demo |
+| [Logistics Intelligence](https://abrar-hussain510.github.io/Power-BI-Portfolio/case-logistics.html) | Freight, consolidation and carrier negotiation scenarios |
+| [Merchandising & Assortment Planning](https://abrar-hussain510.github.io/Power-BI-Portfolio/case-merchandising.html) | Assortment, margin and stock decisions |
+| [Agent Abrar AI](https://abrar-hussain510.github.io/Power-BI-Portfolio/case-agent.html) | Prototype for conversational analytics and forecasting |
 
 ---
 
@@ -132,7 +91,4 @@ Portfolio: https://abrar-hussain510.github.io/Power-BI-Portfolio/
 
 ## Data Privacy
 
-Portfolio projects are intended for demonstration.
-Simulated savings are not realized financial results.
-Data confidentiality and calculation validation
-are required before public release.
+Portfolio projects use practice or illustrative data. Simulated savings are not realized financial results.
