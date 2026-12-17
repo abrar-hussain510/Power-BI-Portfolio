@@ -20,7 +20,7 @@ and business-oriented recommendations.
 
 | KPI | Dashboard Value |
 |---|---:|
-| Total Logistics Spend | 5.6M AED |
+| Total Logistics Spend | €1.42M |
 | Total Shipments | 300 |
 | Shipment Growth YoY | 109.8% |
 | Air Transport Share | 78.7% |
