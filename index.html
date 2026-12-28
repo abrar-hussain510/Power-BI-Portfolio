@@ -105,7 +105,7 @@ canvas.ch{width:100%;height:290px;display:block;background:#101015;border:1px so
 footer{padding:24px;text-align:center;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
 
 html{scroll-snap-type:y proximity}
-section{scroll-snap-align:start}
+section{scroll-snap-align:start;scroll-margin-top:50px}
 #next{gap:6px;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;background:var(--or);color:#111;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 14px 40px #000b;animation:pulse 2.2s infinite}
 #next:hover{background:var(--or2)}
 @keyframes pulse{0%,100%{box-shadow:0 14px 40px #000b,0 0 0 0 #ff6a1a88}50%{box-shadow:0 14px 40px #000b,0 0 0 12px #ff6a1a00}}
@@ -113,12 +113,27 @@ section{scroll-snap-align:start}
 .btn.play{background:#fff;color:#111}
 #done{bottom:80px}
 @media(max-width:700px){#next{width:calc(100% - 32px);justify-content:center}#done{right:16px;left:16px;max-width:none;bottom:78px}}
+
+#network{padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#netbox{position:relative;height:min(72vh,640px);min-height:380px;background:#0f0f14;overflow:hidden}
+#net{width:100%;height:100%;display:block}
+.netcap{position:absolute;left:0;right:0;top:0;padding:22px 20px;pointer-events:none;background:linear-gradient(#0f0f14f2,#0f0f1400)}
+.netcap .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.netcap h2{font-size:clamp(22px,3.6vw,36px)}
+.live{display:flex;gap:10px;flex-wrap:wrap}.live div{background:#ffffffee;color:#161616;border-radius:12px;padding:7px 12px;font-size:12px}.live b{display:block;font-size:20px;color:#d94f00}
+.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf71;margin-right:6px;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.25}}
+.road{position:relative;height:62px;background:#25252c;overflow:hidden;border-top:3px solid var(--or);border-bottom:3px solid var(--or);margin:0}
+.road:before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,#e8e4dc 0 28px,transparent 28px 60px)}
+.road svg{position:absolute;height:34px;width:auto}
+.road .e{top:4px;left:-120px;animation:drv 11s linear infinite}.road .w{bottom:4px;right:-120px;transform:scaleX(-1);animation:drvw 14s linear infinite;animation-delay:-5s}
+.road .e2{top:4px;left:-120px;animation:drv 16s linear infinite;animation-delay:-9s}
+@keyframes drv{to{left:105%}}@keyframes drvw{to{right:105%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div id="tracker"><div class="in">
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="trk" viewBox="0 0 120 50"><rect x="2" y="6" width="74" height="30" rx="4" fill="#f6f3ee"/><rect x="2" y="26" width="74" height="4" fill="#ff6a1a"/><path d="M78 14h22l14 12v10H78z" fill="#ff6a1a"/><path d="M92 18h8l8 8H92z" fill="#20303a"/><circle cx="22" cy="40" r="7" fill="#0c0c0e"/><circle cx="50" cy="40" r="7" fill="#0c0c0e"/><circle cx="98" cy="40" r="7" fill="#0c0c0e"/></symbol></defs></svg><div id="tracker"><div class="in">
   <b>Abrar Hussain</b>
   <div id="bar"><i></i></div>
   <div id="dots"></div>
@@ -151,6 +166,9 @@ section{scroll-snap-align:start}
   <div class="num"><b data-n="40" data-s="+">0</b><span>stores supported</span></div>
 </div></div></section>
 
+<section id="network" data-tour="Network"><div id="netbox"><canvas id="net"></canvas>
+ <div class="netcap"><div class="wrap"><div><div class="eyebrow">The network, live</div><h2>Trucks in. Orders out. People moving it all.</h2></div>
+ <div class="live"><div><i></i>Inbound trucks today<b id="ncIn">14</b></div><div>Orders shipped<b id="ncOut">22</b></div><div>Dock status<b style="font-size:14px" id="ncSt">Waiting</b></div></div></div></div></div></section>
 <!-- chapters -->
 <section class="chapter" id="ch1" data-tour="1 Sales"><div class="wrap ch-grid">
   <div class="txt"><div class="step">01</div><div class="eyebrow">Sales &amp; merchandising</div>
@@ -161,6 +179,7 @@ section{scroll-snap-align:start}
   <div class="tilt"><img src="assets/scenes/retail-store.webp" alt="Isometric retail store with replenishment arriving" loading="lazy"><div class="cap">Process layout: store replenishment flow. Illustration.</div></div>
 </div></section>
 
+<div class="road" aria-hidden="true"><svg class="e" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="e2" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="w" viewBox="0 0 120 50"><use href="#trk"/></svg></div>
 <section class="chapter flip" id="ch2" data-tour="2 Demand"><div class="wrap ch-grid">
   <div class="txt"><div class="step">02</div><div class="eyebrow">Demand planning &amp; forecasting</div>
     <h2>Empty shelves are a forecasting problem.</h2>
@@ -171,6 +190,7 @@ section{scroll-snap-align:start}
   <div class="tilt"><img src="assets/scenes/stockout-store.webp" alt="Isometric store with low stock and sales in progress" loading="lazy"><div class="cap">What a stock-out looks like on the floor. Illustration.</div></div>
 </div></section>
 
+<div class="road" aria-hidden="true"><svg class="e" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="e2" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="w" viewBox="0 0 120 50"><use href="#trk"/></svg></div>
 <section class="chapter" id="ch3" data-tour="3 Inventory"><div class="wrap ch-grid">
   <div class="txt"><div class="step">03</div><div class="eyebrow">Inventory control</div>
     <h2>Right stock, right place, right cost.</h2>
@@ -181,6 +201,7 @@ section{scroll-snap-align:start}
   <div class="tilt"><a href="supply-chain-interactive.html"><img src="09-Supply-Chain-Analytics/Screenshots/01-Executive-Overview.png" alt="Power BI supply chain executive overview" loading="lazy"></a><div class="cap">Power BI report. Tap to open the interactive web version (practice data).</div></div>
 </div></section>
 
+<div class="road" aria-hidden="true"><svg class="e" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="e2" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="w" viewBox="0 0 120 50"><use href="#trk"/></svg></div>
 <section class="chapter flip" id="ch4" data-tour="4 Warehouse"><div class="wrap ch-grid">
   <div class="txt"><div class="step">04</div><div class="eyebrow">Warehouse operations</div>
     <h2>Flow beats floor space.</h2>
@@ -190,6 +211,7 @@ section{scroll-snap-align:start}
   <div class="tilt"><img src="assets/scenes/logistics-center.webp" alt="Isometric fulfilment centre with conveyor, forklift and docks" loading="lazy"><div class="cap">Process layout: inbound → storage → outbound. Illustration.</div></div>
 </div></section>
 
+<div class="road" aria-hidden="true"><svg class="e" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="e2" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="w" viewBox="0 0 120 50"><use href="#trk"/></svg></div>
 <section class="chapter" id="ch5" data-tour="5 Logistics"><div class="wrap ch-grid">
   <div class="txt"><div class="step">05</div><div class="eyebrow">Transport &amp; logistics</div>
     <h2>Every euro of freight has a story.</h2>
@@ -199,6 +221,7 @@ section{scroll-snap-align:start}
   <div class="tilt"><img src="04-Logistics-Analytics/Screenshots/01-Logistics-Overview.png" alt="Power BI logistics overview" loading="lazy"><div class="cap">Logistics Overview, Power BI.</div></div>
 </div></section>
 
+<div class="road" aria-hidden="true"><svg class="e" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="e2" viewBox="0 0 120 50"><use href="#trk"/></svg><svg class="w" viewBox="0 0 120 50"><use href="#trk"/></svg></div>
 <section class="chapter flip" id="ch6" data-tour="6 AI"><div class="wrap ch-grid">
   <div class="txt"><div class="step">06</div><div class="eyebrow">AI &amp; automation</div>
     <h2>Let the routine work run itself.</h2>
@@ -279,6 +302,7 @@ section{scroll-snap-align:start}
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/network.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
