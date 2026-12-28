@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Replenishment Policy Simulator | Abrar Hussain</title>
-<meta name="description" content="Monte Carlo simulator comparing reorder-point, periodic review and min/max replenishment policies on service level, stock and cost. Practice data.">
+<meta name="description" content="Simulator comparing reorder-point, periodic review and min/max replenishment policies on service level, stock and cost. Practice data.">
 <style>
 :root{--bg:#0c0c0f;--card:#17171d;--line:#2a2a33;--ink:#f3efe9;--muted:#a09fab;--or:#ff6a1a;--or2:#ff9a5c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -21,8 +21,8 @@ canvas{width:100%;height:250px;display:block;background:#101015;border:1px solid
 .verdict{margin-top:12px;font-size:14px;color:#d8d4cd}.small{font-size:12px;color:var(--muted);margin-top:8px}
 @media(max-width:900px){.main{grid-template-columns:1fr}}
 </style></head><body>
-<div class="top"><div><h1>Replenishment Policy Simulator</h1><div class="sub">Three ordering policies, 200 simulated years each. Which one protects service at the lowest cost?</div></div><a href="index.html">← Back to portfolio</a></div>
-<div class="note">Practice data: simulated daily demand (normal, truncated at zero). Costs are illustrative.</div>
+<div class="top"><div><h1>Replenishment Policy Simulator</h1><div class="sub">Three ordering policies tested on 3 simulated years of daily demand. Which one protects service at the lowest cost?</div></div><a href="index.html">← Back to portfolio</a></div>
+<div class="note">Practice data: simulated daily demand with a weekly pattern and occasional promotions; supplier lead times sometimes slip. Costs are illustrative.</div>
 <div class="main">
  <div class="card"><h3>Inputs</h3>
   <label>Avg daily demand <output id="o1"></output></label><input type="range" id="d" min="10" max="300" value="80">
@@ -33,10 +33,10 @@ canvas{width:100%;height:250px;display:block;background:#101015;border:1px solid
   <label>Cost per stock-out unit (€) <output id="o6"></output></label><input type="range" id="p" min="1" max="100" value="12">
   <label>Order cost (€) <output id="o7"></output></label><input type="range" id="k" min="5" max="200" value="45">
   <button class="run" id="run">Re-run simulation</button>
-  <div class="small">Policies: <b>(s,Q)</b> reorder point + EOQ, <b>(R,S)</b> weekly review order-up-to, <b>Min/Max</b> fixed rule of thumb (min = 7 days, max = 21 days of demand).</div>
+  <div class="small">Policies: <b>(s,Q)</b> reorder point + EOQ, <b>(R,S)</b> weekly review order-up-to, <b>Min/Max</b> rule of thumb tuned to the lead time (min = lead time + 3 days of demand, max = min + 14 days).</div>
  </div>
  <div>
-  <div class="card"><h3>Results (averages over 200 runs)</h3>
+  <div class="card"><h3>Results (average of 3 simulated years)</h3>
    <table><thead><tr><th>Policy</th><th>Fill rate</th><th>Avg stock (units)</th><th>Orders / yr</th><th>Total cost / yr</th></tr></thead><tbody id="tb"></tbody></table>
    <div class="verdict" id="vd"></div>
   </div>
@@ -60,23 +60,23 @@ function policies(q){
  return {
   sq:{name:"(s,Q) reorder point",rule:(inv,pos,day)=>pos<=q.d*q.L+ss?eoq:0},
   rs:{name:"(R,S) weekly review",rule:(inv,pos,day)=>day%R===0&&pos<S?Math.ceil(S-pos):0},
-  mm:{name:"Min / Max rule",rule:(inv,pos)=>pos<=q.d*7?Math.ceil(q.d*21-pos):0}
+  mm:{name:"Min / Max rule",rule:(inv,pos)=>pos<=q.d*(q.L+3)?Math.ceil(q.d*(q.L+17)-pos):0}
  }}
 function sim(q,pol,seed,trace){
  const r=rng(seed);let inv=q.d*10,pipe=[],lost=0,dem=0,orders=0,sum=0,tr=[],od=[];
  for(let day=0;day<365;day++){
   pipe=pipe.filter(o=>{if(o.t===day){inv+=o.q;return false}return true});
-  const need=Math.max(0,Math.round(q.d+norm(r)*q.d*q.cv));dem+=need;
+  const wk=[.85,.9,.95,1,1.1,1.3,.9][day%7],promo=r()<.02?1.8:1;const need=Math.max(0,Math.round(q.d*wk*promo+norm(r)*q.d*q.cv));dem+=need;
   const sold=Math.min(inv,need);inv-=sold;lost+=need-sold;sum+=inv;
   const pos=inv+pipe.reduce((s,o)=>s+o.q,0),qty=pol.rule(inv,pos,day);
-  if(qty>0){pipe.push({t:day+q.L,q:qty});orders++;od.push(day)}
+  if(qty>0){pipe.push({t:day+q.L+(r()<.2?Math.ceil(q.L*.3):0),q:qty});orders++;od.push(day)}
   if(trace)tr.push(inv)}
  const avg=sum/365,cost=avg*q.c*q.h+lost*q.p+orders*q.k;
  return{fill:1-lost/dem,avg,orders,cost,tr,od}}
 let cur="sq",traces={};
 function run(){
  const q=P(),pols=policies(q),res={};
- Object.entries(pols).forEach(([k,pol])=>{let f=0,a=0,o=0,c=0;const N=200;for(let i=0;i<N;i++){const s=sim(q,pol,1000+i);f+=s.fill;a+=s.avg;o+=s.orders;c+=s.cost}
+ Object.entries(pols).forEach(([k,pol])=>{let f=0,a=0,o=0,c=0;const N=3;for(let i=0;i<N;i++){const s=sim(q,pol,2024+i*7);f+=s.fill;a+=s.avg;o+=s.orders;c+=s.cost}
   res[k]={name:pol.name,fill:f/N,avg:a/N,orders:o/N,cost:c/N};traces[k]=sim(q,pol,77,true)});
  const best=Object.keys(res).sort((a,b)=>res[a].cost-res[b].cost)[0];
  $("tb").innerHTML=Object.entries(res).map(([k,r])=>`<tr class="${k===best?"best":""}"><td>${r.name}</td><td>${(r.fill*100).toFixed(1)}%</td><td>${Math.round(r.avg).toLocaleString()}</td><td>${r.orders.toFixed(0)}</td><td>€${Math.round(r.cost).toLocaleString()}</td></tr>`).join("");
