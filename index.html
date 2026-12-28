@@ -147,6 +147,7 @@ body>section,body>.road,footer{position:relative;z-index:1}
 .holo .hr b{color:var(--or2);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
 .holo.in .hr{opacity:1;transform:none}.holo.in .hr:nth-of-type(2){transition-delay:.25s}.holo.in .hr:nth-of-type(3){transition-delay:.5s}.holo.in .hr:nth-of-type(4){transition-delay:.75s}
 .holo .hn{position:absolute;right:12px;top:10px;font-size:10.5px;color:#5ef2ff99}
+.ch-grid.solo{grid-template-columns:1fr 1fr}.ch-grid.solo .txt{grid-column:1}.chapter.flip .ch-grid.solo .txt{grid-column:2}@media(max-width:860px){.ch-grid.solo{grid-template-columns:1fr}.ch-grid.solo .txt,.chapter.flip .ch-grid.solo .txt{grid-column:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -185,17 +186,16 @@ body>section,body>.road,footer{position:relative;z-index:1}
 </div></div></section>
 
 <!-- chapters -->
-<section class="chapter" id="ch1" data-tour="1 Sales"><div class="wrap ch-grid">
+<section class="chapter" id="ch1" data-tour="1 Sales"><div class="wrap ch-grid solo">
   <div class="txt"><div class="step">01</div><div class="eyebrow">Sales &amp; merchandising</div>
     <h2>Know what sells, where and why.</h2>
     <p class="lead">Every plan starts at the till. I read sell-through, margin and assortment so stock follows demand instead of habit.</p>
     <ul class="did"><li>Sales and assortment dashboards in Power BI</li><li>Sell-through, GMROI and stock cover by category</li><li>Merchandise and assortment planning</li></ul>
     <div class="holo" data-holo><span class="hn">HOLO-1</span><div class="ht"><i></i>Insight · Sales &amp; merchandising</div><div class="hr"><b>Impact</b><span>Weekly sell-through, margin and assortment visibility across 40+ stores.</span></div><div class="hr"><b>Strategy</b><span>Rank categories by sell-through and GMROI; trim the long tail; keep A-items always on shelf.</span></div><div class="hr"><b>Suggestion</b><span>Protect availability of best sellers before every promotion.</span></div></div>
     <div class="links"><a class="btn" href="case-merchandising.html">Merchandising case</a><a class="btn ghost" href="case-ecommerce.html">E-commerce case</a></div></div>
-  <div class="tilt"><img src="assets/scenes/retail-store.webp" alt="Isometric retail store with replenishment arriving" loading="lazy"><div class="cap">Process layout: store replenishment flow. Illustration.</div></div>
 </div></section>
 
-<section class="chapter flip" id="ch2" data-tour="2 Demand"><div class="wrap ch-grid">
+<section class="chapter flip" id="ch2" data-tour="2 Demand"><div class="wrap ch-grid solo">
   <div class="txt"><div class="step">02</div><div class="eyebrow">Demand planning &amp; forecasting</div>
     <h2>Empty shelves are a forecasting problem.</h2>
     <p class="lead">Seasonality, trend and promotions get modelled, then checked against forecast accuracy (MAPE) every cycle.</p>
@@ -203,7 +203,6 @@ body>section,body>.road,footer{position:relative;z-index:1}
     <div class="holo" data-holo><span class="hn">HOLO-2</span><div class="ht"><i></i>Insight · Demand planning</div><div class="hr"><b>Impact</b><span>Stock-outs −18% in a year while sales grew 41%.</span></div><div class="hr"><b>Strategy</b><span>Seasonal forecast per category, MAPE tracked every cycle, exceptions reviewed weekly.</span></div><div class="hr"><b>Suggestion</b><span>Pick the method per category: seasonal naive when seasonality is strong, smoothing when it is not.</span></div></div>
     <div class="result">Stock-outs fell 18% in a year while sales grew 41%</div><br>
     <div class="links"><a class="btn" href="#labs">Try the forecast lab ↓</a></div></div>
-  <div class="tilt"><img src="assets/scenes/stockout-store.webp" alt="Isometric store with low stock and sales in progress" loading="lazy"><div class="cap">What a stock-out looks like on the floor. Illustration.</div></div>
 </div></section>
 
 <section class="chapter" id="ch3" data-tour="3 Inventory"><div class="wrap ch-grid">
@@ -217,14 +216,13 @@ body>section,body>.road,footer{position:relative;z-index:1}
   <div class="tilt"><a href="supply-chain-interactive.html"><img src="09-Supply-Chain-Analytics/Screenshots/01-Executive-Overview.png" alt="Power BI supply chain executive overview" loading="lazy"></a><div class="cap">Power BI report. Tap to open the interactive web version (practice data).</div></div>
 </div></section>
 
-<section class="chapter flip" id="ch4" data-tour="4 Warehouse"><div class="wrap ch-grid">
+<section class="chapter flip" id="ch4" data-tour="4 Warehouse"><div class="wrap ch-grid solo">
   <div class="txt"><div class="step">04</div><div class="eyebrow">Warehouse operations</div>
     <h2>Flow beats floor space.</h2>
     <p class="lead">Receiving, put-away, picking, packing and dispatch designed around travel distance, dock time and location accuracy.</p>
     <ul class="did"><li>Receiving, put-away and location control</li><li>Picking, packing and dispatch paperwork</li><li>Consolidation and dock scheduling logic</li></ul>
     <div class="holo" data-holo><span class="hn">HOLO-4</span><div class="ht"><i></i>Insight · Warehouse flow</div><div class="hr"><b>Impact</b><span>Simulated slotting cut average pick travel by about 37%.</span></div><div class="hr"><b>Strategy</b><span>Fast movers near the dock at waist height; consolidation to cut handling touches.</span></div><div class="hr"><b>Suggestion</b><span>Re-slot every quarter as demand mix changes; track travel per pick as a KPI.</span></div></div>
     <div class="links"><a class="btn" href="case-consolidation.html">Consolidation simulator</a><a class="btn ghost" href="warehouse-3d.html">3D slotting explorer</a></div></div>
-  <div class="tilt"><img src="assets/scenes/logistics-center.webp" alt="Isometric fulfilment centre with conveyor, forklift and docks" loading="lazy"><div class="cap">Process layout: inbound → storage → outbound. Illustration.</div></div>
 </div></section>
 
 <section class="chapter" id="ch5" data-tour="5 Logistics"><div class="wrap ch-grid">
