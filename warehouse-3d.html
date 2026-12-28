@@ -116,4 +116,4 @@ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(view);
  if(hit&&!drag){const ci=meshes.indexOf(hit.object),s=cellSku[ci],c=cells[ci];tip.style.opacity=1;tip.style.left=Math.min(tipPos[0]+14,view.clientWidth-190)+"px";tip.style.top=(tipPos[1]+14)+"px";
   tip.innerHTML=`<b>SKU-${String(s+1).padStart(3,"0")}</b> · class ${cls[s]}<br>${freq[s]} picks/day<br>Row ${c.r+1}, bay ${c.b+1}, level ${c.l+1}<br>${c.d.toFixed(1)} m from dock`}else tip.style.opacity=0;
  renderer.render(scene,cam)})();
-</script></body></html>
+</script><script src="assets/i18n-demo.js"></script></body></html>
