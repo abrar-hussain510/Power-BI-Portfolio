@@ -75,7 +75,7 @@
  "Procurement":"Acquisti","Carrier Negotiation":"Trattativa con i corrieri","Fact base for carrier rate talks.":"Base di dati per le trattative sulle tariffe dei corrieri.",
  "Sales":"Vendite","Merchandising Analytics":"Analisi merchandising","Assortment plan, merchandise planning, sales analysis.":"Piano assortimento, pianificazione merce, analisi vendite.","E-commerce Analytics":"Analisi e-commerce","Retail sales analytics in Power BI.":"Analisi vendite retail in Power BI.",
  "Let's talk":"Parliamone","Looking for an inventory, planning or supply chain analyst?":"Cerchi un analista di scorte, pianificazione o supply chain?",
- "Available immediately. Remote or hybrid across Europe, on-site in Sicily (Vittoria area). English and Italian (A2, improving).":"Disponibile subito. Da remoto o ibrido in Europa, in sede in Sicilia (zona Vittoria). Inglese e italiano (A2, in miglioramento).",
+ "Available immediately. Remote, hybrid or on-site across Europe, and open to relocation for the right opportunity. English and Italian (A2, improving).":"Disponibile subito. Da remoto, ibrido o in sede in Europa, e disponibile al trasferimento per la giusta opportunità. Inglese e italiano (A2, in miglioramento).",
  "Email me":"Scrivimi","Download CV":"Scarica il CV","Classic version":"Versione classica",
  "· © Abrar Hussain · Built with HTML, Three.js and GSAP (open source). All project data is practice data.":"· © Abrar Hussain · Realizzato con HTML, Three.js e GSAP (open source). Tutti i dati dei progetti sono dati di prova.",
  "Next:":"Avanti:","🎉 Tour complete! You've seen it all.":"🎉 Tour completato! Hai visto tutto.","Let's talk →":"Parliamone →",
@@ -84,7 +84,7 @@
  "30-second summary":"Riepilogo in 30 secondi","Inventory, demand planning and supply chain analyst. 12+ years in retail and warehouse operations.":"Analista di scorte, pianificazione della domanda e supply chain. Oltre 12 anni nel retail e nelle operazioni di magazzino.",
  "stock-outs":"stockout","shrinkage":"cali inventariali","damages":"danni","reporting time":"tempo di reporting","Advanced Excel":"Excel avanzato","Inventory control":"Controllo scorte",
  "Live KPI dashboard →":"Dashboard KPI interattiva →","Replenishment simulator →":"Simulatore di riordino →","Cost-to-serve calculator →":"Calcolatore costo di servizio →",
- "Available immediately · Remote or hybrid across Europe · On-site in Sicily (Vittoria area) · English and Italian (A2)":"Disponibile subito · Da remoto o ibrido in Europa · In sede in Sicilia (zona Vittoria) · Inglese e italiano (A2)",
+ "Available immediately · Remote, hybrid or on-site across Europe · Open to relocation for the right opportunity · English and Italian (A2)":"Disponibile subito · Da remoto, ibrido o in sede in Europa · Disponibile al trasferimento per la giusta opportunità · Inglese e italiano (A2)",
  "⚡ Short on time? Tap for the 30-second view":"⚡ Poco tempo? Tocca per la vista in 30 secondi",
  "New · Sales & Logistics":"Novità · Vendite e logistica","Cost-to-Serve Calculator":"Calcolatore costo di servizio","Which stores or customers really make money after picking, transport and returns?":"Quali negozi o clienti guadagnano davvero dopo picking, trasporto e resi?",
  "Tour complete":"Tour completato", /* section names */ "Start":"Inizio","Network":"Rete","Demand":"Domanda","Inventory":"Scorte","AI":"AI","Labs":"Laboratori","Projects":"Progetti","Contact":"Contatti"};
@@ -97,12 +97,12 @@
   walk().forEach(n=>{const raw=n.textContent;const key=(n.__en!==undefined?n.__en:raw).trim();if(!key)return;
    if(n.__en===undefined&&!IT[key])return;if(n.__en===undefined)n.__en=raw.trim();
    const lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];const t=lang==="it"&&IT[n.__en]?IT[n.__en]:n.__en;if(n.textContent.trim()!==t)n.textContent=lead+t+trail});
-  $("tLang").textContent=lang==="it"?"IT":"EN";
+  $("tLang").textContent=lang==="it"?"IT":"EN";$("fEN").classList.toggle("on",lang==="en");$("fIT").classList.toggle("on",lang==="it");
   if(window.World)World.setLang(NAMES[lang]);
   window.dispatchEvent(new Event("langchange"))}
  const $=id=>document.getElementById(id);
  function setLang(l){lang=l;ls("lang",l);apply()}
- $("tLang").onclick=()=>setLang(lang==="it"?"en":"it");
+ $("tLang").onclick=()=>setLang(lang==="it"?"en":"it");$("fEN").onclick=()=>setLang("en");$("fIT").onclick=()=>setLang("it");
  let day=false,lite=false;
  function setDay(b){day=b;document.documentElement.classList.toggle("day",b);$("tDay").textContent=b?"☀":"☾";if(window.World)World.setDay(b)}
  function setLite(b){lite=b;document.documentElement.classList.toggle("lite",b);$("tLite").classList.toggle("on",b);if(window.World)World.setLite(b);ls("lite",b?"1":"0")}
