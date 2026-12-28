@@ -98,7 +98,7 @@
   const secs=["ch1","ch2","ch3","ch4","ch5","ch6"],docH=document.documentElement.scrollHeight,vh=innerHeight,max=Math.max(1,docH-vh);
   secs.forEach((id,i)=>{const el=document.getElementById(id);if(!el)return;const u=Math.min(.97,Math.max(.03,(el.offsetTop+el.offsetHeight/2-vh/2)/max));
    const side=(i%2?1:-1);const g=station(u,side,15,builders[id],id);g.userData.u=u});
-  station(1,-1,13,builders.end,'end');
+  station(1,-1,13,builders.end,'end');makeLinks();
  }
  let ready=false;
  function init(){if(ready)return;ready=true;layoutStations()}
@@ -109,12 +109,23 @@
 
  const base={bg:new THREE.Color(0x0b0b0f),dayBg:new THREE.Color(0x8fbfe6)};
  window.World={
-  setLang(N){reg.forEach(r=>{const nm=N[r.key];if(!nm||!r.l)return;r.l.material.map.dispose();r.l.material.map=labelTex(nm[0],nm[1]);r.l.material.needsUpdate=true})},
+  setLang(N){NAMES_CUR=N;reg.forEach(r=>{const nm=N[r.key];if(!nm||!r.l)return;r.l.material.map.dispose();r.l.material.map=labelTex(nm[0],nm[1]);r.l.material.needsUpdate=true})},
   setDay(b){dayMode=b;const c=b?base.dayBg:base.bg;scene.background=c;scene.fog.color.copy(c);scene.fog.near=b?40:26;scene.fog.far=b?120:85;
    scene.children.forEach(o=>{if(o.isHemisphereLight)o.intensity=b?1.5:.95;if(o.isDirectionalLight)o.intensity=b?1.2:.8});
    m.ground.color.set(b?0x4f6b4a:0x16161c);m.road.color.set(b?0x3b3b44:0x2a2a32);m.lamp.emissiveIntensity=b?0:1;parts.visible=!b&&!liteMode},
   setLite(b){liteMode=b;R.setPixelRatio(b?.8:Math.min(devicePixelRatio,1.5));size();parts.visible=!b&&!dayMode;treeG.visible=trunkG.visible=!b}
  };
+
+ const LINKS={ch1:["case-merchandising.html","Open the merchandising case"],ch2:["#labs","Open the forecast lab"],ch3:["supply-chain-interactive.html","Open the live dashboard"],ch4:["warehouse-3d.html","Open the 3D slotting explorer"],ch5:["case-freight.html","Open the freight case"],ch6:["case-retail-assistant.html","Open the AI assistant"],end:["#contact","Get in touch"]};
+ const hudEl=document.getElementById("hudt"),tmpV=new THREE.Vector3();let hudN=0;
+ function makeLinks(){reg.sort((a,b)=>a.u-b.u);reg.forEach(r=>{const L=LINKS[r.key];if(!L)return;const a=document.createElement("a");a.className="stn";a.href=L[0];a.dataset.en=L[1];document.body.appendChild(a);r.el=a})}
+ function updLinks(){const tr=window.tr||(x=>x);
+  reg.forEach(r=>{if(!r.el||!r.l)return;const x=(sc-r.u)/.022,pr=Math.exp(-x*x);
+   if(pr>.4){const t=tr(r.el.dataset.en)+" →";if(r.el.textContent!==t)r.el.textContent=t;r.el.style.left="50%";r.el.style.top="82px";r.el.classList.add("on");return}
+   r.el.classList.remove("on")});
+  if(hudEl&&++hudN%8===0){const nx=reg.find(r=>r.u>sc+.01),NM=(window.LANG&&LANG()==="it"?{}:{}),pct=Math.round(sc*100);
+   const nm=nx&&nx.l?(NAMES_CUR[nx.key]||[""])[0]:"";hudEl.textContent="🚚 "+pct+"% · "+(nx?tr("Next stop")+": "+tr(nm):tr("Delivered"))}}
+ let NAMES_CUR=NAMES;
  const clock=new THREE.Clock(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let hid=false;document.addEventListener("visibilitychange",()=>hid=document.hidden);
  const cp=new THREE.Vector3(),ct=new THREE.Vector3();
  let liteMode=false,fr=0,dayMode=false;
@@ -127,5 +138,5 @@
   const b=at(sc-.07,0),f=at(sc+.055,0);cp.copy(b.p);cp.y=22;ct.copy(f.p);ct.y=1;cam.position.lerp(cp,.12);cam.lookAt(ct);
   if(!still){traffic.forEach(v=>{const s=v.userData;s.u+=s.sp*s.dir*dt*1.0;if(s.u>1.02)s.u=-.02;if(s.u<-.02)s.u=1.02;const a=at(s.u,s.lane);v.position.copy(a.p);v.rotation.y=Math.atan2(a.t.x*s.dir,a.t.z*s.dir);v.w.forEach(w=>w.rotation.x-=dt*5*s.dir)});
    anim.forEach(fn=>fn(t));const pp=pg.attributes.position;for(let i=0;i<pc;i++){let y=pp.getY(i)+dt*.6;if(y>30)y=2;pp.setY(i,y)}pp.needsUpdate=true}
-  R.render(scene,cam)})();
+  updLinks();R.render(scene,cam)})();
 })();

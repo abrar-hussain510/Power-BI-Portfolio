@@ -3,7 +3,7 @@
  const IT={
  "Hire me":"Contattami","Supply chain · Inventory · Demand planning · AI automation":"Supply chain · Scorte · Pianificazione della domanda · Automazione AI",
  "I turn stock, sales and logistics into":"Trasformo scorte, vendite e logistica in","decisions":"decisioni",
- "12+ years in retail and warehouse operations, now building Power BI, SQL, Python and AI tools. Take the 2-minute tour: six chapters, three live planning labs and eleven projects.":"Oltre 12 anni nel retail e nelle operazioni di magazzino, ora creo strumenti con Power BI, SQL, Python e AI. Fai il tour di 2 minuti: sei capitoli, tre laboratori di pianificazione e undici progetti.",
+ "12+ years in retail and warehouse operations, now building Power BI, SQL, Python and AI tools. Take the 2-minute tour: six chapters, three live planning labs and twelve projects.":"Oltre 12 anni nel retail e nelle operazioni di magazzino, ora creo strumenti con Power BI, SQL, Python e AI. Fai il tour di 2 minuti: sei capitoli, tre laboratori di pianificazione e dodici progetti.",
  "Start the tour ↓":"Inizia il tour ↓","▶ Auto-play tour (2 min)":"▶ Tour automatico (2 min)","⏸ Stop tour":"⏸ Ferma il tour","Explore the 3D warehouse":"Esplora il magazzino 3D",
  "Demand planning":"Pianificazione della domanda","Warehouse":"Magazzino","n8n · AI agents":"n8n · agenti AI",
  "LIVE · PRACTICE DATA":"DATI DI PROVA","Insight · Operations snapshot":"Insight · Quadro operativo","Accuracy":"Accuratezza","Inventory accuracy 95% · OTIF 91.5%":"Accuratezza inventariale 95% · OTIF 91,5%",
@@ -79,7 +79,15 @@
  "Email me":"Scrivimi","Download CV":"Scarica il CV","Classic version":"Versione classica",
  "· © Abrar Hussain · Built with HTML, Three.js and GSAP (open source). All project data is practice data.":"· © Abrar Hussain · Realizzato con HTML, Three.js e GSAP (open source). Tutti i dati dei progetti sono dati di prova.",
  "Next:":"Avanti:","🎉 Tour complete! You've seen it all.":"🎉 Tour completato! Hai visto tutto.","Let's talk →":"Parliamone →",
- /* section names */ "Start":"Inizio","Network":"Rete","Demand":"Domanda","Inventory":"Scorte","AI":"AI","Labs":"Laboratori","Projects":"Progetti","Contact":"Contatti"};
+ "Open the merchandising case":"Apri il caso merchandising","Open the forecast lab":"Apri il laboratorio previsioni","Open the live dashboard":"Apri la dashboard interattiva","Open the 3D slotting explorer":"Apri lo slotting 3D","Open the freight case":"Apri il caso trasporti","Open the AI assistant":"Apri l'assistente AI","Get in touch":"Contattami",
+ "Next stop":"Prossima tappa","Retail store":"Negozio","Forecast tower":"Torre previsioni","Dock & flow":"Banchina e flussi","Container yard":"Piazzale container","Automation hub":"Hub automazione","Delivered":"Consegnato",
+ "30-second summary":"Riepilogo in 30 secondi","Inventory, demand planning and supply chain analyst. 12+ years in retail and warehouse operations.":"Analista di scorte, pianificazione della domanda e supply chain. Oltre 12 anni nel retail e nelle operazioni di magazzino.",
+ "stock-outs":"stockout","shrinkage":"cali inventariali","damages":"danni","reporting time":"tempo di reporting","Advanced Excel":"Excel avanzato","Inventory control":"Controllo scorte",
+ "Live KPI dashboard →":"Dashboard KPI interattiva →","Replenishment simulator →":"Simulatore di riordino →","Cost-to-serve calculator →":"Calcolatore costo di servizio →",
+ "Available immediately · Remote or hybrid across Europe · On-site in Sicily (Vittoria area) · English and Italian (A2)":"Disponibile subito · Da remoto o ibrido in Europa · In sede in Sicilia (zona Vittoria) · Inglese e italiano (A2)",
+ "⚡ Short on time? Tap for the 30-second view":"⚡ Poco tempo? Tocca per la vista in 30 secondi",
+ "New · Sales & Logistics":"Novità · Vendite e logistica","Cost-to-Serve Calculator":"Calcolatore costo di servizio","Which stores or customers really make money after picking, transport and returns?":"Quali negozi o clienti guadagnano davvero dopo picking, trasporto e resi?",
+ "Tour complete":"Tour completato", /* section names */ "Start":"Inizio","Network":"Rete","Demand":"Domanda","Inventory":"Scorte","AI":"AI","Labs":"Laboratori","Projects":"Progetti","Contact":"Contatti"};
  const NAMES={en:{ch1:["Retail store","SALES"],ch2:["Forecast tower","DEMAND PLANNING"],ch3:["Warehouse","INVENTORY"],ch4:["Dock & flow","WAREHOUSE"],ch5:["Container yard","LOGISTICS"],ch6:["Automation hub","AI & AUTOMATION"],end:["Delivered","CUSTOMER"]},
   it:{ch1:["Negozio","VENDITE"],ch2:["Torre previsioni","PIANIFICAZIONE DOMANDA"],ch3:["Magazzino","SCORTE"],ch4:["Banchina e flussi","MAGAZZINO"],ch5:["Piazzale container","LOGISTICA"],ch6:["Hub automazione","AI E AUTOMAZIONE"],end:["Consegnato","CLIENTE"]}};
  let lang="en";const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};

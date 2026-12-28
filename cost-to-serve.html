@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost-to-Serve Calculator | Abrar Hussain</title>
+<meta name="description" content="Which customers or stores actually make money after picking, transport, returns and admin? Interactive calculator. Practice data.">
+<style>
+:root{--bg:#0b0b0f;--line:#ffffff2e;--ink:#f3efe9;--muted:#a09fab;--or:#ff6a1a;--or2:#ff9a5c;--good:#2fbf71;--bad:#ff5a5a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#2a1608 0,transparent 55%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--or2);text-decoration:none;font-size:14px}h1{font-size:clamp(20px,3.4vw,30px);margin:0}.sub{color:var(--muted);font-size:13px}
+.note{margin:12px 20px 0;font-size:12px;color:var(--muted);background:#1d1710;border:1px solid #4a3515;border-radius:10px;padding:8px 12px}
+.main{display:grid;grid-template-columns:310px 1fr;gap:14px;padding:14px 20px 30px;max-width:1280px;margin:0 auto}
+.card{background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(14px);box-shadow:0 10px 36px #0008,inset 0 1px 0 #ffffff30}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--or2)}
+label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:11px}label output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--or)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kp div{background:#0b0b0f88;border:1px solid var(--line);border-radius:12px;padding:10px}.kp small{display:block;color:var(--muted);font-size:11.5px}.kp b{font-size:22px;color:var(--or2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #ffffff14}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500;font-size:12px}
+td.neg{color:var(--bad);font-weight:700}td.pos{color:var(--good)}
+canvas{width:100%;height:260px;display:block;background:#0b0b0f88;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.holo{margin-top:12px;padding:12px 14px;border:1px solid #5ef2ff66;border-radius:14px;background:linear-gradient(160deg,#0d2a3080,#0b0b0f99);box-shadow:0 0 24px #5ef2ff22;font-size:14px;color:#d7f7fb}
+.holo b{color:#5ef2ff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.small{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.main{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body>
+<div class="top"><div><h1>Cost-to-Serve Calculator</h1><div class="sub">Sales are not profit. See what each store or customer really earns after picking, transport, returns and admin.</div></div><a href="index.html">← Back to portfolio</a></div>
+<div class="note">Practice data: 12 simulated customers. Costs and margins are illustrative, not from a real company.</div>
+<div class="main">
+ <div class="card"><h3>Cost assumptions</h3>
+  <label>Pick &amp; pack cost per order line (€) <output id="o1"></output></label><input type="range" id="a1" min=".1" max="2" step=".05" value=".55">
+  <label>Transport cost per km (€) <output id="o2"></output></label><input type="range" id="a2" min=".5" max="3" step=".05" value="1.4">
+  <label>Deliveries per trip (drops) <output id="o3"></output></label><input type="range" id="a3" min="1" max="10" value="4">
+  <label>Admin cost per order (€) <output id="o4"></output></label><input type="range" id="a4" min="0" max="20" step=".5" value="6">
+  <label>Return handling (% of returned value) <output id="o5"></output></label><input type="range" id="a5" min="0" max="100" value="35">
+  <label>Minimum order value to apply (€) <output id="o6"></output></label><input type="range" id="a6" min="0" max="1500" step="25" value="0">
+  <div class="small">Min order value: orders below it are rounded up to it, as if small orders were consolidated or charged. Watch the red customers turn green.</div>
+ </div>
+ <div>
+  <div class="card"><h3>Result (per year)</h3>
+   <div class="kp"><div><small>Net profit</small><b id="k1"></b></div><div><small>Loss-making customers</small><b id="k2"></b></div><div><small>Profit leaked by them</small><b id="k3"></b></div></div>
+   <canvas id="cv"></canvas>
+   <div class="holo" id="ins"></div>
+   <table><thead><tr><th>Customer</th><th>Orders/yr</th><th>Avg order</th><th>km</th><th>Cost/order</th><th>Net margin</th><th>Break-even order</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+ </div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let sd=21;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const names="Store Alpha,Store Bravo,Store Charlie,Store Delta,Store Echo,Store Foxtrot,Store Golf,Store Hotel,Store India,Store Juliet,Store Kilo,Store Lima".split(",");
+const C=names.map((n,i)=>({n,orders:Math.round(30+rn()*210),lines:Math.round(4+rn()*38),val:Math.round(180+rn()*1900),km:Math.round(8+rn()*190),ret:.01+rn()*.07,gm:.17+rn()*.14}));
+const eur=v=>(v<0?"−":"")+"€"+Math.abs(Math.round(v)).toLocaleString("en-US");
+function calc(){
+ const p={pick:+$("a1").value,km:+$("a2").value,drops:+$("a3").value,adm:+$("a4").value,rc:+$("a5").value/100,mov:+$("a6").value};
+ $("o1").textContent="€"+p.pick.toFixed(2);$("o2").textContent="€"+p.km.toFixed(2);$("o3").textContent=p.drops;$("o4").textContent="€"+p.adm;$("o5").textContent=Math.round(p.rc*100)+"%";$("o6").textContent="€"+p.mov;
+ const rows=C.map(c=>{const val=Math.max(c.val,p.mov),orders=p.mov>c.val?Math.max(1,Math.round(c.orders*c.val/p.mov)):c.orders;
+  const cost=c.lines*p.pick*(val/c.val>1?1:1)+c.km*2*p.km/p.drops+p.adm+c.ret*val*p.rc;
+  const gm=val*c.gm,net=gm-cost,fixed=c.lines*p.pick+c.km*2*p.km/p.drops+p.adm,den=c.gm-c.ret*p.rc,be=den>0?fixed/den:Infinity;
+  return{...c,val,orders,cost,net,netPct:net/val,be,annual:net*orders}}).sort((a,b)=>b.netPct-a.netPct);
+ const tot=rows.reduce((s,r)=>s+r.annual,0),losers=rows.filter(r=>r.net<0),leak=losers.reduce((s,r)=>s+r.annual,0);
+ $("k1").textContent=eur(tot);$("k2").textContent=losers.length+" / "+rows.length;$("k3").textContent=eur(leak);
+ $("tb").innerHTML=rows.map(r=>`<tr><td>${r.n}</td><td>${r.orders}</td><td>${eur(r.val)}</td><td>${r.km}</td><td>${eur(r.cost)}</td><td class="${r.net<0?"neg":"pos"}">${(r.netPct*100).toFixed(1)}%</td><td>${isFinite(r.be)?eur(r.be):"n/a"}</td></tr>`).join("");
+ const c=$("cv"),d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);
+ const mx=Math.max(...rows.map(r=>Math.abs(r.netPct)),.05),zero=h*.58,bw=(w-20)/rows.length;
+ x.strokeStyle="#ffffff40";x.beginPath();x.moveTo(10,zero);x.lineTo(w-10,zero);x.stroke();x.font="11px system-ui";x.textAlign="center";
+ rows.forEach((r,i)=>{const bh=(r.netPct/mx)*(h*.5),bx=10+i*bw+4;x.fillStyle=r.net<0?"#ff5a5a":"#2fbf71";x.fillRect(bx,bh>=0?zero-bh:zero,bw-8,Math.abs(bh));
+  x.fillStyle="#fff";x.fillText((r.netPct*100).toFixed(0)+"%",bx+(bw-8)/2,bh>=0?zero-bh-5:zero-bh+14);x.fillStyle="#a09fab";x.fillText(r.n.replace("Store ",""),bx+(bw-8)/2,h-8)});
+ const worst=losers.sort((a,b)=>a.annual-b.annual)[0];
+ $("ins").innerHTML=losers.length?`<b>Insight</b>${losers.length} of ${rows.length} customers lose money. The worst is <u>${worst.n}</u> (${eur(worst.annual)} a year): a ${worst.km} km trip for a ${eur(worst.val)} order. <b style="margin-top:8px">Suggestion</b>Set a minimum order near ${eur(Math.max(...losers.map(l=>l.be).filter(isFinite),0))}, move far customers to a consolidated weekly delivery, or add a delivery fee.`:`<b>Insight</b>Every customer is profitable under these assumptions. <b style="margin-top:8px">Suggestion</b>Lower the minimum order to see which customers become profitable only through consolidation, or raise transport cost to stress-test.`;
+}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));addEventListener("resize",calc);calc();
+</script></body></html>
