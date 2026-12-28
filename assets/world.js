@@ -48,20 +48,24 @@
    const s=Math.sin(t*9+sp*50)*.6;g.l1.rotation.x=s;g.l2.rotation.x=-s;g.position.y=Math.abs(s)*.05;if(g.cargo)g.cargo.visible=cargoBoth?true:k<1})}
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 
- function label(text,sub){const c=document.createElement("canvas");c.width=640;c.height=170;const x=c.getContext("2d");
+ function labelTex(text,sub){const c=document.createElement("canvas");c.width=640;c.height=170;const x=c.getContext("2d");
   x.fillStyle="rgba(13,42,48,.78)";x.strokeStyle="rgba(94,242,255,.9)";x.lineWidth=4;const r=28;x.beginPath();x.roundRect(6,6,628,158,r);x.fill();x.stroke();
   x.fillStyle="#5ef2ff";x.font="600 30px system-ui,sans-serif";x.fillText(sub,34,60);x.fillStyle="#ffffff";x.font="700 52px system-ui,sans-serif";x.fillText(text,34,128);
-  const t=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false}));sp.scale.set(8,2.1,1);return sp}
+  return new THREE.CanvasTexture(c)}
+ function label(text,sub){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(text,sub),transparent:true,depthWrite:false,fog:false}));sp.scale.set(8,2.1,1);return sp}
  const NAMES={ch1:["Retail store","SALES"],ch2:["Forecast tower","DEMAND PLANNING"],ch3:["Warehouse","INVENTORY"],ch4:["Dock & flow","WAREHOUSE"],ch5:["Container yard","LOGISTICS"],ch6:["Automation hub","AI & AUTOMATION"],end:["Delivered","CUSTOMER"]};
  const pc=500,pg=new THREE.BufferGeometry(),pa=new Float32Array(pc*3);for(let i=0;i<pc;i++){pa[i*3]=(Math.random()-.5)*90;pa[i*3+1]=Math.random()*26+2;pa[i*3+2]=6-Math.random()*200}
  pg.setAttribute("position",new THREE.BufferAttribute(pa,3));const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x5ef2ff,size:.16,transparent:true,opacity:.7,depthWrite:false}));W.add(parts);
  /* stations */
  function station(u,side,off,build,key){const a=at(u,0);const g=new THREE.Group();g.position.copy(a.p).addScaledVector(a.n,side*off);
-  g.userData.key=key;const to=a.n.clone().multiplyScalar(-side);g.rotation.y=Math.atan2(to.x,to.z);build(g,side);const nm=NAMES[key];if(nm){const l=label(nm[0],nm[1]);l.position.y=14;l.rotation.y=0;g.add(l)}W.add(g);return g}
+  g.userData.key=key;const to=a.n.clone().multiplyScalar(-side);g.rotation.y=Math.atan2(to.x,to.z);build(g,side);const nm=NAMES[key];let l=null;if(nm){l=label(nm[0],nm[1]);l.position.y=14;g.add(l)}
+  const rm=new THREE.MeshBasicMaterial({color:0x5ef2ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});const ring=new THREE.Mesh(new THREE.RingGeometry(6.2,6.8,56),rm);ring.rotation.x=-Math.PI/2;ring.position.y=.16;g.add(ring);
+  const rd=new THREE.Mesh(new THREE.RingGeometry(3.3,3.8,48),rm.clone());rd.rotation.x=-Math.PI/2;rd.position.copy(a.p);rd.position.y=.14;W.add(rd);
+  reg.push({key,u:u,l,ring,rd});W.add(g);return g}
  function shell(g,w,dp,h,doors){add(w,.15,dp,m.wall,0,.08,0,g);add(w,h,.3,m.wall,0,h/2,-dp/2,g);add(.3,h,dp,m.wall,-w/2,h/2,0,g);add(.3,h,dp,m.wall,w/2,h/2,0,g);add(w+.3,.18,.45,m.or,0,h+.04,-dp/2,g);
   if(doors)for(let i=0;i<doors;i++)add(2.2,1.5,.2,m.dark,-w/2+w*(i+.5)/doors,.85,dp/2-.2,g)}
  function racks(g,w,dp,rows){for(let i=0;i<rows;i++){const x=-w/2+1.5+i*(w-3)/(rows-1);for(let l=0;l<3;l++){add(1.8,.07,1,m.or,x,.7+l*.8,-dp/2+1,g);for(let b=0;b<3;b++)add(.5,.45,.6,(i+b+l)%2?m.box:m.box2,x-.6+b*.6,.99+l*.8,-dp/2+1,g)}[-.9,.9].forEach(dx=>add(.06,2.6,.06,m.dark,x+dx,1.3,-dp/2+1,g))}}
- const stations={};
+ const stations={};const reg=[];
  stations.ch1=build=>0; // placeholder
  const builders={
   ch1:g=>{shell(g,13,9,3.2);add(13,.9,.3,m.dark,0,.45,4.4,g);add(6,1,.15,m.dark,0,2.7,4.45,g);add(5.2,.5,.1,m.or,0,2.7,4.55,g);
@@ -102,10 +106,21 @@
  function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth/innerHeight<1?70:55;cam.updateProjectionMatrix()}
  addEventListener("resize",size);size();
  let sc=0,tgt=0;const upd=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);tgt=Math.min(1,Math.max(0,scrollY/max))};addEventListener("scroll",upd,{passive:true});upd();
+
+ const base={bg:new THREE.Color(0x0b0b0f),dayBg:new THREE.Color(0x8fbfe6)};
+ window.World={
+  setLang(N){reg.forEach(r=>{const nm=N[r.key];if(!nm||!r.l)return;r.l.material.map.dispose();r.l.material.map=labelTex(nm[0],nm[1]);r.l.material.needsUpdate=true})},
+  setDay(b){dayMode=b;const c=b?base.dayBg:base.bg;scene.background=c;scene.fog.color.copy(c);scene.fog.near=b?40:26;scene.fog.far=b?120:85;
+   scene.children.forEach(o=>{if(o.isHemisphereLight)o.intensity=b?1.5:.95;if(o.isDirectionalLight)o.intensity=b?1.2:.8});
+   m.ground.color.set(b?0x4f6b4a:0x16161c);m.road.color.set(b?0x3b3b44:0x2a2a32);m.lamp.emissiveIntensity=b?0:1;parts.visible=!b&&!liteMode},
+  setLite(b){liteMode=b;R.setPixelRatio(b?.8:Math.min(devicePixelRatio,1.5));size();parts.visible=!b&&!dayMode;treeG.visible=trunkG.visible=!b}
+ };
  const clock=new THREE.Clock(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let hid=false;document.addEventListener("visibilitychange",()=>hid=document.hidden);
  const cp=new THREE.Vector3(),ct=new THREE.Vector3();
- (function loop(){requestAnimationFrame(loop);if(hid)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ let liteMode=false,fr=0,dayMode=false;
+ (function loop(){requestAnimationFrame(loop);if(hid)return;if(liteMode&&(++fr&1))return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   sc+=(tgt-sc)*Math.min(1,dt*3.2);
+  reg.forEach(r=>{const x=(sc-r.u)/.022,pr=Math.exp(-x*x);r.ring.material.opacity=.12+.75*pr;r.rd.material.opacity=.05+.85*pr;const k=1+.25*pr+.04*Math.sin(t*3);r.ring.scale.set(k,k,k);r.rd.scale.set(k,k,k);if(r.l){r.l.material.opacity=.6+.4*pr;const q=1+.12*pr;r.l.scale.set(8*q,2.1*q,1)}});
   // lead truck
   const L=at(sc,1.5),T=at(Math.min(1,sc+.002),1.5);lead.position.copy(L.p);lead.rotation.y=Math.atan2(T.p.x-L.p.x,T.p.z-L.p.z);lead.w.forEach(w=>w.rotation.x=-t*6);
   // camera behind & above
