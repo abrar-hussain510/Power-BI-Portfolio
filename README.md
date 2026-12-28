@@ -11,6 +11,13 @@ replenishment, logistics analytics and Power BI / BI reporting
 **LinkedIn:** https://www.linkedin.com/in/abrar-hussain-3a75a0312/
 **Email:** abrardogar024@gmail.com
 
+## Interactive demos / Demo interattive
+- [3D Warehouse Slotting Explorer](warehouse-3d.html)
+- [Replenishment Policy Simulator](replenishment-sim.html)
+- [Supply Chain Live Dashboard](supply-chain-interactive.html)
+
+All demos use simulated practice data. / Tutti i demo usano dati simulati di prova.
+
 ## For recruiters
 
 | | |

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Analysis — Interactive Demo | Abrar Hussain</title>
+<meta name="description" content="Interactive web version of my Power BI supply chain report: inventory, OTIF, transport cost, suppliers and returns. Practice data.">
+<style>
+:root{
+  --bg:#eef3fa; --card:#ffffffd9; --ink:#1f2a44; --muted:#5d6b88; --line:#d9e1ef;
+  --c1:#2f3e5f; --c2:#5b6a8a; --c3:#8791ab; --c4:#b3bace; --c5:#d4d9e6;
+  --good:#1f9d63; --bad:#d6453d; --accent:#2f3e5f; --sel:#e0a526;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse at 80% -10%,#dbe7fb 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:clamp(18px,3.2vw,26px);margin:0;letter-spacing:.2px;font-weight:600}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--c3)} .btn.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+.note{font-size:12px;color:var(--muted);background:#fff8e6;border:1px solid #f0dfaa;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:4px}
+select{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:110px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.chip{background:var(--c1);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 18px #2f3e5f0f}
+.kpi .t{font-size:13px;color:var(--muted)} .kpi .v{font-size:clamp(24px,3.6vw,34px);margin:6px 0 2px;font-weight:600}
+.kpi .d{font-size:12.5px;display:flex;gap:6px;align-items:center;color:var(--muted)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+.grid{display:grid;grid-template-columns:260px 1fr 1fr;gap:12px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.mini .t{font-size:11.5px;color:var(--muted)} .mini .v{font-size:19px;font-weight:600;margin-top:3px}
+.panel h3{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--c1)}
+.panel small{color:var(--muted);font-size:11.5px}
+.span2{grid-column:span 2}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:inherit;fill:var(--ink)}
+.clickable{cursor:pointer}
+.bar rect{transition:opacity .15s} .bar:hover rect{opacity:.8}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--c1);cursor:pointer;position:sticky;top:0;background:#f6f9fe;font-weight:600}
+.tscroll{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.star{color:#d9962b}
+.tip{position:fixed;pointer-events:none;background:#1f2a44;color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:9;max-width:220px}
+footer{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+footer a{color:var(--c1)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.grid .side{grid-column:span 2}.mini{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.grid .side,.span2{grid-column:auto}.mini{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="title">Supply Chain Analysis</h1>
+      <div class="sub" id="subtitle">Interactive web version of my Power BI report · Abrar Hussain</div>
+    </div>
+    <div class="btns">
+      <button class="btn on" id="lang-en">EN</button>
+      <button class="btn" id="lang-it">IT</button>
+      <button class="btn" id="reset"></button>
+    </div>
+  </header>
+  <div class="note" id="note"></div>
+
+  <section class="filters">
+    <label><span id="l-year">Year</span><select id="f-year"></select></label>
+    <label><span id="l-month">Month</span><select id="f-month"></select></label>
+    <label><span id="l-cat">Category</span><select id="f-cat"></select></label>
+    <label><span id="l-wh">Warehouse</span><select id="f-wh"></select></label>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card side">
+      <div class="mini" id="mini"></div>
+    </div>
+    <div class="card panel"><h3 id="h-turn"></h3><div id="c-turn"></div><small id="s-turn"></small></div>
+    <div class="card panel"><h3 id="h-wh"></h3><div id="c-wh"></div><small id="s-wh"></small></div>
+
+    <div class="card panel span2"><h3 id="h-brand"></h3><div id="c-brand"></div></div>
+    <div class="card panel"><h3 id="h-carrier"></h3><div id="c-carrier"></div></div>
+
+    <div class="card panel span2"><h3 id="h-cycle"></h3><div id="c-cycle"></div><small id="s-cycle"></small></div>
+    <div class="card panel"><h3 id="h-ret"></h3><div id="c-ret"></div></div>
+
+    <div class="card panel span2"><h3 id="h-sup"></h3><div class="tscroll" id="c-sup"></div></div>
+    <div class="card panel"><h3 id="h-retcat"></h3><div id="c-retcat"></div></div>
+  </section>
+
+  <footer>
+    <a href="index.html">← Back to portfolio</a> · <span id="foot"></span>
+  </footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+/* ---------- text ---------- */
+const T = {
+ en:{title:"Supply Chain Analysis",subtitle:"Interactive web version of my Power BI report · Abrar Hussain",
+  note:"Practice data. Every number on this page is generated for demonstration and is not from a real company. Click bars, slices, months and brands to cross-filter, like in Power BI.",
+  year:"Year",month:"Month",cat:"Category",wh:"Warehouse",all:"All",reset:"Reset filters",
+  turn:"Inventory Turnover",dio:"Days Inventory Outstanding",otif:"Perfect Order Rate (OTIF)",so:"Stock-out Rate",
+  vs:"vs",prev:"prior year",na:"no prior year",
+  transp:"Transportation Cost",lead:"Supplier Lead Time",invval:"Inventory Value",sccost:"Supply Chain Cost",
+  acc:"Inventory Accuracy",exp:"Expedited Freight Cost",cycle:"Cycle Time (avg days)",defect:"Supplier Defect Rate",
+  retrate:"Return Rate",onhand:"On-hand units",
+  hturn:"Inventory Turnover by Category",hwh:"On Hand Quantity by Warehouse",hbrand:"On Hand by Brand",
+  hcarrier:"Transportation Cost by Carrier",hcycle:"Supply Chain Cycle Time (avg days) by Month",
+  hret:"Returned Quantity by Reason",hsup:"Supplier Performance (click a header to sort)",hretcat:"Return Quantity by Category",
+  sturn:"Click a bar to filter by category.",swh:"Click a slice to filter by warehouse.",scycle:"Click a month to filter.",
+  supid:"Supplier",suplead:"Lead time (d)",supdef:"Defect rate",supcat:"Category",
+  total:"Total / average",foot:"Built with HTML, CSS and JavaScript · Original report built in Power BI (screenshots in the portfolio).",
+  filtered:"Filtered by:",units:"units",
+  months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  reasons:["Wrong Item","Damaged","Expired","Customer Change"],
+  cats:["Automotive","Electronics","Hardware","Toys","Apparel","Office","Home"],
+  whs:["Milan DC","Rome DC","Naples DC"]},
+ it:{title:"Analisi della Supply Chain",subtitle:"Versione web interattiva del mio report Power BI · Abrar Hussain",
+  note:"Dati di prova. Tutti i numeri di questa pagina sono generati a scopo dimostrativo e non provengono da un'azienda reale. Clicca su barre, fette, mesi e marchi per filtrare, come in Power BI.",
+  year:"Anno",month:"Mese",cat:"Categoria",wh:"Magazzino",all:"Tutti",reset:"Azzera filtri",
+  turn:"Rotazione scorte",dio:"Giorni di copertura (DIO)",otif:"Ordini perfetti (OTIF)",so:"Tasso di stockout",
+  vs:"vs",prev:"anno prec.",na:"nessun anno prec.",
+  transp:"Costo di trasporto",lead:"Lead time fornitori",invval:"Valore scorte",sccost:"Costo supply chain",
+  acc:"Accuratezza inventariale",exp:"Costo spedizioni urgenti",cycle:"Tempo di ciclo (giorni medi)",defect:"Difettosità fornitori",
+  retrate:"Tasso di reso",onhand:"Unità a magazzino",
+  hturn:"Rotazione scorte per categoria",hwh:"Quantità a magazzino per sede",hbrand:"Giacenza per marchio",
+  hcarrier:"Costo di trasporto per corriere",hcycle:"Tempo di ciclo supply chain (giorni medi) per mese",
+  hret:"Quantità resa per motivo",hsup:"Performance fornitori (clicca l'intestazione per ordinare)",hretcat:"Quantità resa per categoria",
+  sturn:"Clicca una barra per filtrare per categoria.",swh:"Clicca una fetta per filtrare per magazzino.",scycle:"Clicca un mese per filtrare.",
+  supid:"Fornitore",suplead:"Lead time (g)",supdef:"Difettosità",supcat:"Categoria",
+  total:"Totale / media",foot:"Realizzato con HTML, CSS e JavaScript · Report originale creato in Power BI (screenshot nel portfolio).",
+  filtered:"Filtri attivi:",units:"unità",
+  months:["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],
+  reasons:["Articolo errato","Danneggiato","Scaduto","Cambio cliente"],
+  cats:["Automotive","Elettronica","Ferramenta","Giocattoli","Abbigliamento","Ufficio","Casa"],
+  whs:["CD Milano","CD Roma","CD Napoli"]}
+};
+let lang = "en";
+const t = k => T[lang][k];
+
+/* ---------- practice data (seeded, deterministic) ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(20250628);
+const YEARS=[2024,2025], NC=7, NW=3, NB=5, NR=4;
+const catBase=[1.0,1.25,0.9,0.8,1.1,0.7,0.85];       // demand scale
+const catPrice=[42,160,28,18,35,12,30];
+const catTurn=[5.6,6.4,5.2,5.0,5.4,5.0,4.9];         // annual turnover target
+const catSku=[120,90,140,160,200,110,130];
+const catRet=[0.030,0.050,0.034,0.038,0.062,0.032,0.033];
+const whShare=[0.36,0.33,0.31];
+const season=[.88,.84,.92,.95,1,1.02,.96,.93,1,1.06,1.18,1.25];
+const brands=["BrandA","BrandB","BrandC","BrandD","BrandE"];
+const brandShare=Array.from({length:NC},()=>{const a=Array.from({length:NB},()=>.5+rnd());const s=a.reduce((x,y)=>x+y);return a.map(v=>v/s)});
+const reasonShare=Array.from({length:NC},()=>{const a=Array.from({length:NR},()=>.7+rnd()*.6);const s=a.reduce((x,y)=>x+y);return a.map(v=>v/s)});
+const carriers=["DHL","FedEx","UPS"], carShare=[.39,.33,.28];
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+
+const rows=[];
+YEARS.forEach((y,yi)=>{
+ for(let m=0;m<12;m++) for(let c=0;c<NC;c++) for(let w=0;w<NW;w++){
+  const growth=1+.08*yi;
+  const base=catBase[c]*whShare[w]*season[m]*growth*(.9+.2*rnd());
+  const units=Math.round(base*5200);
+  const value=units*catPrice[c]*(.97+.06*rnd());
+  const cogs=value*(.62+.1*rnd());
+  const turnT=catTurn[c]*(1+.05*yi)*(.92+.16*rnd());
+  const inv=cogs*12/turnT;
+  const unitCost=catPrice[c]*.66;
+  const onHand=Math.round(inv/unitCost);
+  const orders=Math.round(units/16);
+  const otifRate=Math.min(.985,Math.max(.82,.905+.012*yi+(rnd()-.5)*.05-(m>=10?.025:0)));
+  const skuDays=catSku[c]*Math.round(whShare[w]*3*10)/10*dim(y,m);
+  const soRate=Math.min(.09,Math.max(.012,.045-.004*yi+(rnd()-.5)*.02+(m>=10?.008:0)));
+  const accRate=Math.min(.995,Math.max(.9,.945+.006*yi+(rnd()-.5)*.03));
+  const lead=Math.max(4.5,7.6-.2*yi+(rnd()-.5)*2.2+c*.08);
+  const cycle=lead+14+(rnd()-.5)*5+(m>=10?2.5:0);
+  const transport=units*(1.15+.1*rnd())*(c===1?1.5:1);
+  const carCost=carShare.map(s=>transport*s*(.93+.14*rnd()));
+  const expedited=carCost.reduce((a,b)=>a+b)*(.08+.05*rnd()+(m>=10?.03:0));
+  const retUnits=units*catRet[c]*(.85+.3*rnd());
+  rows.push({y,m,c,w,units,value,cogs,inv,onHand,orders,otif:orders*otifRate,
+    skuDays,so:skuDays*soRate,acc:accRate,accW:catSku[c],lead,cycle,carCost,expedited,
+    ret:reasonShare[c].map(s=>retUnits*s)});
+ }
+});
+const NS=24, sup=[];
+for(let i=0;i<NS;i++){
+ const c=i%NC;
+ sup.push({id:"SUPP"+String(i+1).padStart(5,"0"),c,
+  lead:[6+rnd()*5,5.5+rnd()*5],defect:[.012+rnd()*.03,.011+rnd()*.028]});
+}
+
+/* ---------- state ---------- */
+const S={year:2025,month:-1,cat:-1,wh:-1,sort:["defect",1]};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const fmt=(n,d=0)=>n.toLocaleString(lang==="it"?"it-IT":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtK=n=>n>=1e6?fmt(n/1e6,2)+"M":n>=1e3?fmt(n/1e3,1)+"K":fmt(n,0);
+const money=n=>"€"+fmtK(n);
+const pct=(n,d=1)=>fmt(n*100,d)+"%";
+
+function sel(year,ignore={}){
+ return rows.filter(r=>r.y===year
+  &&(ignore.month||S.month<0||r.m===S.month)
+  &&(ignore.cat||S.cat<0||r.c===S.cat)
+  &&(ignore.wh||S.wh<0||r.w===S.wh));
+}
+function monthsIn(rs){return new Set(rs.map(r=>r.m)).size||1}
+function metrics(rs){
+ if(!rs.length) return null;
+ const months=monthsIn(rs);
+ const byM={};rs.forEach(r=>byM[r.m]=(byM[r.m]||0)+r.inv);
+ const avgInv=sum(Object.values(byM),x=>x)/months;
+ const cogsA=sum(rs,r=>r.cogs)*12/months;
+ const turn=cogsA/avgInv;
+ const orders=sum(rs,r=>r.orders);
+ const transport=sum(rs,r=>r.carCost.reduce((a,b)=>a+b));
+ const wLead=sum(rs,r=>r.lead*r.orders)/orders;
+ return {turn,dio:365/turn,otif:sum(rs,r=>r.otif)/orders,so:sum(rs,r=>r.so)/sum(rs,r=>r.skuDays),
+  transport,lead:wLead,invval:avgInv,
+  sccost:transport+sum(rs,r=>r.expedited)+avgInv*.18*months/12,
+  acc:sum(rs,r=>r.acc*r.accW)/sum(rs,r=>r.accW),expedited:sum(rs,r=>r.expedited),
+  cycle:sum(rs,r=>r.cycle*r.orders)/orders,
+  retUnits:sum(rs,r=>r.ret.reduce((a,b)=>a+b)),units:sum(rs,r=>r.units),
+  onHand:sum(rs,r=>r.onHand)/months};
+}
+
+/* ---------- ui helpers ---------- */
+const $=id=>document.getElementById(id);
+const tip=$("tip");
+function tipOn(e,html){tip.innerHTML=html;tip.style.opacity=1;tipMove(e)}
+function tipMove(e){tip.style.left=Math.min(e.clientX+14,innerWidth-230)+"px";tip.style.top=(e.clientY+14)+"px"}
+function tipOff(){tip.style.opacity=0}
+function wire(root){
+ root.querySelectorAll("[data-tip]").forEach(el=>{
+  el.addEventListener("mousemove",e=>tipOn(e,el.dataset.tip));
+  el.addEventListener("mouseleave",tipOff);
+ });
+ root.querySelectorAll("[data-act]").forEach(el=>{
+  el.addEventListener("click",()=>{
+   const [k,v]=el.dataset.act.split(":");const n=+v;
+   S[k]=S[k]===n?-1:n;render();
+  });
+ });
+}
+const shades=["#2f3e5f","#5b6a8a","#8791ab","#b3bace","#d4d9e6","#9aa6c4","#6f7da0"];
+
+/* ---------- charts ---------- */
+function hbars(items,{fmtv,key,width=520,rowH=30}){
+ const max=Math.max(...items.map(i=>i.v),1e-9),lw=100,h=items.length*rowH+8;
+ let s=`<svg viewBox="0 0 ${width} ${h}" role="img">`;
+ items.forEach((it,i)=>{
+  const y=i*rowH+4,bw=(width-lw-60)*it.v/max,isSel=S[key]===it.k;
+  s+=`<g class="bar clickable" data-act="${key}:${it.k}" data-tip="${it.label}: ${fmtv(it.v)}">
+   <text x="${lw-8}" y="${y+rowH/2+4}" font-size="12.5" text-anchor="end">${it.label}</text>
+   <rect x="${lw}" y="${y+3}" width="${Math.max(bw,2)}" height="${rowH-8}" rx="4" fill="${isSel?"#e0a526":shades[Math.min(i,4)]}"/>
+   <text x="${lw+bw+6}" y="${y+rowH/2+4}" font-size="12">${fmtv(it.v)}</text></g>`;
+ });
+ return s+"</svg>";
+}
+function donut(items,{key,fmtv}){
+ const tot=sum(items,i=>i.v)||1,R=78,r=46,cx=130,cy=100;let a=-Math.PI/2,s=`<svg viewBox="0 0 420 200" role="img">`;
+ items.forEach((it,i)=>{
+  const f=it.v/tot,b=a+f*2*Math.PI,lg=f>.5?1:0;
+  const p=(ang,rad)=>[cx+rad*Math.cos(ang),cy+rad*Math.sin(ang)];
+  const [x1,y1]=p(a,R),[x2,y2]=p(b-.0001,R),[x3,y3]=p(b-.0001,r),[x4,y4]=p(a,r);
+  const isSel=key&&S[key]===it.k;
+  s+=`<path class="${key?"clickable":""}" ${key?`data-act="${key}:${it.k}"`:""} data-tip="${it.label}: ${fmtv(it.v)} (${pct(f)})"
+   d="M${x1},${y1} A${R},${R} 0 ${lg} 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${lg} 0 ${x4},${y4}Z" fill="${isSel?"#e0a526":shades[i%shades.length]}" stroke="#fff" stroke-width="2"/>`;
+  s+=`<rect x="250" y="${34+i*34}" width="12" height="12" rx="3" fill="${isSel?"#e0a526":shades[i%shades.length]}"/>
+   <text x="270" y="${44+i*34}" font-size="12.5">${it.label}</text>
+   <text x="270" y="${58+i*34}" font-size="11.5" style="fill:#5d6b88">${fmtv(it.v)} · ${pct(f)}</text>`;
+  a=b;
+ });
+ return s+"</svg>";
+}
+function treemap(items){
+ const tot=sum(items,i=>i.v)||1,W=900,H=110;let x=0,s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ items.forEach((it,i)=>{
+  const w=W*it.v/tot;
+  s+=`<g data-tip="${it.label}: ${fmtK(it.v)} ${t("units")} (${pct(it.v/tot)})">
+   <rect x="${x}" y="0" width="${Math.max(w-3,1)}" height="${H}" rx="6" fill="${["#2f3e5f","#4d5c7d","#6b7898","#97a2bc","#c3cadb"][i]}"/>
+   <text x="${x+10}" y="24" font-size="14" fill="${i<3?"#fff":"#1f2a44"}" style="fill:${i<3?"#fff":"#1f2a44"}">${it.label}</text>
+   <text x="${x+10}" y="${H-12}" font-size="13" style="fill:${i<3?"#fff":"#1f2a44"}">${fmtK(it.v)}</text></g>`;
+  x+=w;
+ });
+ return s+"</svg>";
+}
+function columns(items,{fmtv}){
+ const max=Math.max(...items.map(i=>i.v),1e-9),W=420,H=210,bw=80,gap=(W-items.length*bw)/(items.length+1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ items.forEach((it,i)=>{
+  const h=(H-70)*it.v/max,x=gap+i*(bw+gap),y=H-34-h;
+  s+=`<g data-tip="${it.label}: ${fmtv(it.v)}"><rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${shades[i]}"/>
+   <text x="${x+bw/2}" y="${y-8}" font-size="12.5" text-anchor="middle">${fmtv(it.v)}</text>
+   <text x="${x+bw/2}" y="${H-12}" font-size="12.5" text-anchor="middle">${it.label}</text></g>`;
+ });
+ return s+"</svg>";
+}
+function line(vals,labels){
+ const W=900,H=220,pl=40,pr=20,pt=24,pb=34,ok=vals.filter(v=>v!=null);
+ if(!ok.length) return "";
+ const mn=Math.min(...ok)-1.5,mx=Math.max(...ok)+1.5;
+ const X=i=>pl+(W-pl-pr)*i/(vals.length-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let g=0;g<=3;g++){const v=mn+(mx-mn)*g/3,y=Y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e3e9f4"/><text x="${pl-6}" y="${y+4}" font-size="11" text-anchor="end" style="fill:#5d6b88">${fmt(v,1)}</text>`}
+ let d="";vals.forEach((v,i)=>{if(v!=null)d+=(d?"L":"M")+X(i)+","+Y(v)});
+ s+=`<path d="${d}" fill="none" stroke="#2f3e5f" stroke-width="2.5"/>`;
+ vals.forEach((v,i)=>{
+  if(v==null)return;const isSel=S.month===i;
+  s+=`<g class="clickable" data-act="month:${i}" data-tip="${labels[i]}: ${fmt(v,1)}">
+   <circle cx="${X(i)}" cy="${Y(v)}" r="${isSel?8:5}" fill="${isSel?"#e0a526":"#2f3e5f"}" stroke="#fff" stroke-width="2"/>
+   <rect x="${X(i)-22}" y="${pt}" width="44" height="${H-pt}" fill="transparent"/>
+   <text x="${X(i)}" y="${H-10}" font-size="12" text-anchor="middle">${labels[i]}</text></g>`;
+ });
+ return s+"</svg>";
+}
+
+/* ---------- render ---------- */
+function kpiCard(label,val,cur,prev,{good,fmtv,unit=""}){
+ let d="";
+ if(prev==null||!isFinite(prev)) d=`<span>${t("na")}</span>`;
+ else{
+  const ch=(cur-prev)/Math.abs(prev),better=good>0?ch>=0:ch<=0;
+  d=`<span class="${better?"up":"down"}">${ch>=0?"▲":"▼"} ${fmt(Math.abs(ch)*100,1)}%</span><span>${t("vs")} ${fmtv(prev)}${unit} (${t("prev")})</span>`;
+ }
+ return `<div class="card kpi"><div class="t">${label}</div><div class="v">${val}</div><div class="d">${d}</div></div>`;
+}
+function render(){
+ document.documentElement.lang=lang;
+ $("title").textContent=t("title");$("subtitle").textContent=t("subtitle");$("note").textContent=t("note");
+ $("reset").textContent=t("reset");$("foot").textContent=t("foot");
+ $("l-year").textContent=t("year");$("l-month").textContent=t("month");$("l-cat").textContent=t("cat");$("l-wh").textContent=t("wh");
+ const opts=(el,list,val,offset=0)=>{el.innerHTML=`<option value="-1">${t("all")}</option>`+list.map((x,i)=>`<option value="${i+offset}">${x}</option>`).join("");el.value=val};
+ $("f-year").innerHTML=YEARS.map(y=>`<option value="${y}">${y}</option>`).join("");$("f-year").value=S.year;
+ opts($("f-month"),t("months"),S.month);opts($("f-cat"),t("cats"),S.cat);opts($("f-wh"),t("whs"),S.wh);
+
+ const cur=sel(S.year),prevRows=YEARS.includes(S.year-1)?sel(S.year-1):[];
+ const M=metrics(cur),P=prevRows.length?metrics(prevRows):null;
+ // chips
+ const chips=[];
+ if(S.month>=0)chips.push(`<span class="chip" data-act="month:${S.month}">${t("months")[S.month]} ✕</span>`);
+ if(S.cat>=0)chips.push(`<span class="chip" data-act="cat:${S.cat}">${t("cats")[S.cat]} ✕</span>`);
+ if(S.wh>=0)chips.push(`<span class="chip" data-act="wh:${S.wh}">${t("whs")[S.wh]} ✕</span>`);
+ $("chips").innerHTML=chips.length?t("filtered")+" "+chips.join(""):"";
+
+ $("kpis").innerHTML=kpiCard(t("turn"),fmt(M.turn,2)+"x",M.turn,P&&P.turn,{good:1,fmtv:v=>fmt(v,2),unit:"x"})
+  +kpiCard(t("dio"),fmt(M.dio,1)+" d",M.dio,P&&P.dio,{good:-1,fmtv:v=>fmt(v,1),unit:" d"})
+  +kpiCard(t("otif"),pct(M.otif),M.otif,P&&P.otif,{good:1,fmtv:v=>pct(v)})
+  +kpiCard(t("so"),pct(M.so,2),M.so,P&&P.so,{good:-1,fmtv:v=>pct(v,2)});
+
+ const mini=[[t("transp"),money(M.transport)],[t("lead"),fmt(M.lead,1)+" d"],[t("invval"),money(M.invval)],[t("sccost"),money(M.sccost)],
+  [t("acc"),pct(M.acc,2)],[t("exp"),money(M.expedited)],[t("cycle"),fmt(M.cycle,1)],[t("retrate"),pct(M.retUnits/M.units,2)]];
+ $("mini").innerHTML=mini.map(([a,b])=>`<div><div class="t">${a}</div><div class="v">${b}</div></div>`).join("");
+
+ // turnover by category (ignores category filter so you can compare)
+ const turnItems=t("cats").map((label,k)=>{const m=metrics(sel(S.year,{cat:1}).filter(r=>r.c===k));return {label,k,v:m?m.turn:0}}).sort((a,b)=>b.v-a.v);
+ $("h-turn").textContent=t("hturn");$("c-turn").innerHTML=hbars(turnItems,{fmtv:v=>fmt(v,2)+"x",key:"cat"});$("s-turn").textContent=t("sturn");
+ // on hand by warehouse (ignores warehouse filter)
+ const whItems=t("whs").map((label,k)=>{const rs=sel(S.year,{wh:1}).filter(r=>r.w===k);const mm=monthsIn(rs);return {label,k,v:sum(rs,r=>r.onHand)/mm}});
+ $("h-wh").textContent=t("hwh");$("c-wh").innerHTML=donut(whItems,{key:"wh",fmtv:v=>fmtK(v)});$("s-wh").textContent=t("swh");
+ // brand
+ const totOn=M.onHand,bItems=brands.map((label,b)=>({label,v:sum(cur,r=>r.onHand*brandShare[r.c][b])/monthsIn(cur)})).sort((a,b)=>b.v-a.v);
+ $("h-brand").textContent=t("hbrand");$("c-brand").innerHTML=treemap(bItems);
+ // carriers
+ const cItems=carriers.map((label,i)=>({label,v:sum(cur,r=>r.carCost[i])}));
+ $("h-carrier").textContent=t("hcarrier");$("c-carrier").innerHTML=columns(cItems,{fmtv:money});
+ // cycle by month (ignores month filter)
+ const vals=Array.from({length:12},(_,m)=>{const rs=sel(S.year,{month:1}).filter(r=>r.m===m);const mm=metrics(rs);return mm?mm.cycle:null});
+ $("h-cycle").textContent=t("hcycle");$("c-cycle").innerHTML=line(vals,t("months"));$("s-cycle").textContent=t("scycle");
+ // returns by reason
+ const rItems=t("reasons").map((label,i)=>({label,k:i,v:sum(cur,r=>r.ret[i])}));
+ $("h-ret").textContent=t("hret");$("c-ret").innerHTML=donut(rItems,{fmtv:v=>fmtK(v)});
+ // returns by category
+ const rcItems=t("cats").map((label,k)=>({label,k,v:sum(sel(S.year,{cat:1}).filter(r=>r.c===k),r=>r.ret.reduce((a,b)=>a+b))})).sort((a,b)=>b.v-a.v);
+ $("h-retcat").textContent=t("hretcat");$("c-retcat").innerHTML=hbars(rcItems,{fmtv:v=>fmtK(v),key:"cat",width:420});
+ // suppliers
+ const yi=YEARS.indexOf(S.year);
+ let sl=sup.filter(s=>S.cat<0||s.c===S.cat).map(s=>({...s,l:s.lead[yi],d:s.defect[yi]}));
+ const [sk,dir]=S.sort;sl.sort((a,b)=>((sk==="lead"?a.l-b.l:sk==="cat"?a.c-b.c:sk==="id"?a.id.localeCompare(b.id):a.d-b.d))*dir);
+ const avgL=sl.length?sum(sl,s=>s.l)/sl.length:0,avgD=sl.length?sum(sl,s=>s.d)/sl.length:0;
+ $("h-sup").textContent=t("hsup");
+ $("c-sup").innerHTML=`<table><thead><tr><th data-sort="id">${t("supid")}</th><th data-sort="cat">${t("supcat")}</th><th data-sort="lead">${t("suplead")}</th><th data-sort="defect">${t("supdef")}</th></tr></thead><tbody>`
+  +sl.map(s=>`<tr><td>${s.id}</td><td>${t("cats")[s.c]}</td><td>${fmt(s.l,2)}</td><td>${s.d<.02?'<span class="star">★</span> ':""}${pct(s.d,2)}</td></tr>`).join("")
+  +`</tbody><tfoot><tr><td><b>${t("total")}</b></td><td></td><td><b>${fmt(avgL,2)}</b></td><td><b>${pct(avgD,2)}</b></td></tr></tfoot></table>`;
+ document.querySelectorAll("[data-sort]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.sort;S.sort=S.sort[0]===k?[k,-S.sort[1]]:[k,1];render()}));
+ $("lang-en").classList.toggle("on",lang==="en");$("lang-it").classList.toggle("on",lang==="it");
+ wire(document);
+}
+/* ---------- events ---------- */
+$("f-year").addEventListener("change",e=>{S.year=+e.target.value;render()});
+$("f-month").addEventListener("change",e=>{S.month=+e.target.value;render()});
+$("f-cat").addEventListener("change",e=>{S.cat=+e.target.value;render()});
+$("f-wh").addEventListener("change",e=>{S.wh=+e.target.value;render()});
+$("reset").addEventListener("click",()=>{S.month=-1;S.cat=-1;S.wh=-1;render()});
+$("lang-en").addEventListener("click",()=>{lang="en";render()});
+$("lang-it").addEventListener("click",()=>{lang="it";render()});
+if((navigator.language||"").toLowerCase().startsWith("it")) lang="it";
+render();
+</script>
+</body>
+</html>

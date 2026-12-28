@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Warehouse Slotting Explorer | Abrar Hussain</title>
+<meta name="description" content="Interactive 3D warehouse: compare current vs optimised slotting by pick frequency and travel distance. Practice data.">
+<style>
+:root{--bg:#0c0c0f;--card:#17171d;--line:#2a2a33;--ink:#f3efe9;--muted:#a09fab;--or:#ff6a1a;--or2:#ff9a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.top a{color:var(--or2);text-decoration:none;font-size:14px}
+h1{font-size:clamp(20px,3.4vw,30px);margin:0}
+.sub{color:var(--muted);font-size:13px}
+.note{margin:12px 20px 0;font-size:12px;color:var(--muted);background:#1d1710;border:1px solid #4a3515;border-radius:10px;padding:8px 12px}
+.main{display:grid;grid-template-columns:1fr 320px;gap:14px;padding:14px 20px 30px}
+#view{position:relative;height:min(68vh,640px);min-height:360px;background:radial-gradient(ellipse at 50% 30%,#1f1f27,#0e0e12);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#161616;border-radius:10px;padding:7px 10px;font-size:12px;opacity:0;transition:opacity .1s;box-shadow:0 8px 24px #000a}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted)}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--or2)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;background:#101015;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 8px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--or);color:#111;border-color:var(--or);font-weight:700}
+.kpi{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #22222a;font-size:14px}
+.kpi b{color:var(--or2)}
+.big{font-size:34px;font-weight:800;color:var(--or)}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><div><h1>3D Warehouse Slotting Explorer</h1><div class="sub">Where you store a SKU decides how far people walk. Drag to rotate · scroll to zoom · hover a bay.</div></div><a href="index.html">← Back to portfolio</a></div>
+<div class="note">Practice data: 216 simulated SKUs with a realistic Pareto pick profile. Not from a real warehouse.</div>
+<div class="main">
+ <div id="view"><canvas id="c"></canvas><div id="tip"></div><div class="hint">Dock is at the front (orange strip)</div></div>
+ <div class="side">
+  <div class="card"><h3>Slotting layout</h3><div class="seg" id="lay"><button data-v="cur" class="on">Current (random)</button><button data-v="opt">Optimised</button></div></div>
+  <div class="card"><h3>Colour by</h3><div class="seg" id="col"><button data-v="heat" class="on">Pick heat</button><button data-v="abc">ABC class</button></div>
+   <div class="legend" id="lg"></div></div>
+  <div class="card"><h3>Result</h3>
+   <div class="kpi"><span>Avg. pick travel (m)</span><b id="k1"></b></div>
+   <div class="kpi"><span>Daily walking, 400 picks (km)</span><b id="k2"></b></div>
+   <div class="kpi"><span>A-class SKUs in golden zone</span><b id="k3"></b></div>
+   <div style="margin-top:10px;color:var(--muted);font-size:12px">Saving vs current layout</div><div class="big" id="k4">0%</div>
+   <div style="color:var(--muted);font-size:12px;margin-top:6px">Rule: fastest movers go to the bays closest to the dock, at waist-to-shoulder height (level 2).</div></div>
+ </div>
+</div>
+<script src="assets/vendor/three.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ROWS=6,BAYS=12,LV=3,N=ROWS*BAYS*LV;
+// SKU demand: Pareto
+let seed=42;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const freq=Array.from({length:N},(_,i)=>Math.max(1,Math.round(95/Math.pow(i+1,.85)*(.8+.4*rnd())*3)));freq.sort((a,b)=>b-a);
+const totalF=freq.reduce((a,b)=>a+b);
+let cum=0;const cls=freq.map(f=>{const c=cum/totalF;cum+=f;return c<.8?"A":c<.95?"B":"C"});
+// cells
+const cells=[];
+for(let r=0;r<ROWS;r++)for(let b=0;b<BAYS;b++)for(let l=0;l<LV;l++){
+ const x=b*1.3-(BAYS-1)*.65,z=r*2.6-(ROWS-1)*1.3+(r>=3?1.2:0),y=.45+l*.8;
+ // distance from dock (front, at z=+9?) -> dock at (0,front)
+ const dx=Math.abs(x),dz=(ROWS*1.3+3)-z; // walk along aisle then to dock
+ const lvPen=l===1?0:2.2; // ergonomics/reach penalty in metres
+ cells.push({r,b,l,x,y,z,d:dx+dz+lvPen});
+}
+const order=cells.map((c,i)=>i).sort((a,b)=>cells[a].d-cells[b].d);
+// layouts: sku index -> cell index
+const cur=(()=>{const p=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p})();
+const opt=order;
+const layouts={cur,opt};
+function travel(L){let s=0;for(let i=0;i<N;i++)s+=freq[i]*cells[L[i]].d;return s/totalF}
+const tCur=travel(cur),tOpt=travel(opt);
+// three
+const view=$("view"),cv=$("c");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x443322,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(8,14,10);scene.add(dl);
+const G=new THREE.Group();scene.add(G);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(24,.2,22),new THREE.MeshStandardMaterial({color:0x1a1a20}));floor.position.y=-.1;G.add(floor);
+const dock=new THREE.Mesh(new THREE.BoxGeometry(6,.05,1.4),new THREE.MeshStandardMaterial({color:0xff6a1a,emissive:0x662200}));dock.position.set(0,.03,ROWS*1.3+4.6);G.add(dock);
+const meshes=cells.map(c=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,.62,1.1),new THREE.MeshStandardMaterial({color:0x444444,roughness:.6}));m.position.set(c.x,c.y,c.z);G.add(m);return m});
+// frames
+const fm=new THREE.MeshStandardMaterial({color:0x2d2d35});
+for(let r=0;r<ROWS;r++){const z=cells.find(c=>c.r===r).z;for(let b=0;b<=BAYS;b++){const x=b*1.3-(BAYS-1)*.65-.65;[-.6,.6].forEach(dz=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.05,2.7,.05),fm);p.position.set(x,1.35,z+dz);G.add(p)})}
+ for(let l=0;l<LV;l++){const s=new THREE.Mesh(new THREE.BoxGeometry(BAYS*1.3,.04,1.3),fm);s.position.set(0,.1+l*.8,z);G.add(s)}}
+function heat(t){const c=new THREE.Color();c.setHSL((1-t)*.62,.85,.5);return c}
+const aCol={A:new THREE.Color(0xff6a1a),B:new THREE.Color(0xffc49b),C:new THREE.Color(0x4b4b55)};
+let lay="cur",colm="heat",cellSku=[];
+function paint(){
+ cellSku=Array(N);layouts[lay].forEach((cell,sku)=>cellSku[cell]=sku);
+ meshes.forEach((m,ci)=>{const s=cellSku[ci];m.material.color.copy(colm==="heat"?heat(Math.min(1,Math.log(freq[s]+1)/Math.log(freq[0]+1))):aCol[cls[s]])});
+ const t=lay==="cur"?tCur:tOpt;$("k1").textContent=t.toFixed(1);$("k2").textContent=(t*400*2/1000).toFixed(2);
+ let g=0,a=0;layouts[lay].forEach((cell,sku)=>{if(cls[sku]==="A"){a++;if(cells[cell].l===1&&cells[cell].d<14)g++}});$("k3").textContent=Math.round(g/a*100)+"%";
+ $("k4").textContent=lay==="opt"?"−"+Math.round((1-tOpt/tCur)*100)+"%":"0%";
+ $("lg").innerHTML=colm==="heat"?'<span><i style="background:hsl(223,85%,50%)"></i>few picks</span><span><i style="background:hsl(0,85%,50%)"></i>many picks</span>':'<span><i style="background:#ff6a1a"></i>A 80% of picks</span><span><i style="background:#ffc49b"></i>B 15%</span><span><i style="background:#4b4b55"></i>C 5%</span>';
+}
+function seg(id,fn){[...$(id).children].forEach(b=>b.onclick=()=>{[...$(id).children].forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v);paint()})}
+seg("lay",v=>lay=v);seg("col",v=>colm=v);paint();
+// orbit
+let az=.7,el=.62,dist=30,drag=null;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("wheel",e=>{e.preventDefault();dist=Math.min(48,Math.max(14,dist+e.deltaY*.02))},{passive:false});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9);
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ if(drag){az-=(e.clientX-drag.x)*.006;el=Math.min(1.3,Math.max(.15,el+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY}}
+ tipPos=[e.clientX-r.left,e.clientY-r.top]});
+let tipPos=[0,0],auto=true;cv.addEventListener("pointerdown",()=>auto=false);
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(view);
+(function loop(){requestAnimationFrame(loop);if(!vis)return;
+ if(auto)az+=.0018;
+ cam.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,1,1);
+ ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(meshes)[0];const tip=$("tip");
+ if(hit&&!drag){const ci=meshes.indexOf(hit.object),s=cellSku[ci],c=cells[ci];tip.style.opacity=1;tip.style.left=Math.min(tipPos[0]+14,view.clientWidth-190)+"px";tip.style.top=(tipPos[1]+14)+"px";
+  tip.innerHTML=`<b>SKU-${String(s+1).padStart(3,"0")}</b> · class ${cls[s]}<br>${freq[s]} picks/day<br>Row ${c.r+1}, bay ${c.b+1}, level ${c.l+1}<br>${c.d.toFixed(1)} m from dock`}else tip.style.opacity=0;
+ renderer.render(scene,cam)})();
+</script></body></html>

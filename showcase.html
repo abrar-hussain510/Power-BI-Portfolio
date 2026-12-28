@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrar Hussain | Supply Chain, Inventory & Demand Planning Portfolio</title>
+<meta name="description" content="Interactive portfolio: 3D warehouse, live planning labs (safety stock, forecasting, ABC), Power BI dashboards and AI automation projects. Practice data.">
+<style>
+:root{--bg:#0c0c0f;--bg2:#131318;--card:#17171d;--line:#2a2a33;--ink:#f3efe9;--muted:#a09fab;--or:#ff6a1a;--or2:#ff9a5c;--paper:#efeae3;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{position:relative}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(28px,5vw,46px);letter-spacing:-.02em}
+.eyebrow{color:var(--or);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.lead{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#111;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--or2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--or);color:var(--or)}
+/* tracker */
+#tracker{position:fixed;top:0;left:0;right:0;z-index:50;background:#0c0c0fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#tracker .in{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px}
+#tracker b{font-size:14px;white-space:nowrap}
+#bar{flex:1;height:5px;background:#26262e;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .4s}
+#count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+#tracker .cta{font-size:13px;padding:7px 14px}
+#dots{display:flex;gap:6px}#dots a{width:9px;height:9px;border-radius:50%;background:#33333d;display:block}#dots a.on{background:var(--or)}
+@media(max-width:700px){#dots{display:none}#tracker b{font-size:13px}}
+/* hero */
+#hero{min-height:100vh;display:grid;align-items:center;padding:90px 0 40px;background:radial-gradient(ellipse at 75% 40%,#2a1608 0,transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center}
+h1{font-size:clamp(38px,7vw,78px);letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--or)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+#stage{position:relative;aspect-ratio:4/3;width:100%}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.float{position:absolute;background:#ffffffeb;color:#161616;border-radius:12px;padding:8px 12px;font-size:12px;box-shadow:0 12px 30px #0008;animation:fl 5s ease-in-out infinite}
+.float b{display:block;font-size:17px;color:#d94f00}
+.float.a{left:2%;top:8%}.float.b{right:2%;top:18%;animation-delay:-1.5s}.float.c{left:30%;bottom:4%;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+#fallback{display:none;width:100%;border-radius:var(--r)}
+.scroll-hint{margin-top:30px;color:var(--muted);font-size:13px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}#hero{padding-top:80px}}
+/* numbers */
+#nums{padding:30px 0 70px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.num b{font-size:clamp(28px,4vw,42px);color:var(--or);display:block}
+.num span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,1fr)}}
+/* chapters */
+.chapter{padding:90px 0;border-top:1px solid var(--line)}
+.chapter:nth-of-type(odd){background:var(--bg2)}
+.ch-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.chapter.flip .ch-grid>.txt{order:2}
+.step{font-size:88px;font-weight:800;color:#ffffff10;line-height:.9;margin-bottom:6px}
+.chapter h2{margin-bottom:14px}
+.did{list-style:none;padding:0;margin:20px 0}
+.did li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #22222a;color:#d8d4cd;font-size:15px}
+.did li:before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;border-radius:3px;background:var(--or)}
+.result{display:inline-block;background:#ff6a1a1c;border:1px solid #ff6a1a55;color:var(--or2);border-radius:12px;padding:9px 14px;font-size:14px;margin-bottom:18px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.tilt{perspective:1100px}
+.tilt img{width:100%;display:block;border-radius:var(--r);background:var(--paper);transition:transform .15s;transform-style:preserve-3d;box-shadow:0 30px 60px #000a}
+.cap{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.ch-grid{grid-template-columns:1fr}.chapter.flip .ch-grid>.txt{order:0}.chapter{padding:60px 0}}
+/* labs */
+#labs{padding:90px 0;border-top:1px solid var(--line)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:22px}
+.lab h3{font-size:22px;margin-bottom:4px}.lab p.d{color:var(--muted);font-size:14px;margin:0 0 14px}
+.lab-grid{display:grid;grid-template-columns:300px 1fr;gap:22px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:12px}
+.ctl label output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--or)}
+select{width:100%;background:#101015;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;margin-top:6px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.res div{background:#101015;border:1px solid var(--line);border-radius:12px;padding:10px}
+.res small{display:block;color:var(--muted);font-size:11.5px}.res b{font-size:22px;color:var(--or2)}
+canvas.ch{width:100%;height:290px;display:block;background:#101015;border:1px solid var(--line);border-radius:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#101015;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:14px}.tabs button.on{background:var(--or);color:#111;border-color:var(--or);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.lab-grid{grid-template-columns:1fr}}
+/* projects */
+#projects{padding:90px 0;border-top:1px solid var(--line);background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-5px);border-color:var(--or)}
+.pc .tag{font-size:11.5px;color:var(--or);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.pc h3{font-size:19px}.pc p{margin:0;color:var(--muted);font-size:14px}
+.pc .go{margin-top:auto;padding-top:10px;color:var(--or2);font-size:14px}
+.pc.hot{background:linear-gradient(135deg,#2b1405,#17171d);border-color:#ff6a1a66}
+@media(max-width:960px){.pgrid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
+/* contact */
+#contact{padding:100px 0;text-align:center;background:radial-gradient(ellipse at 50% 100%,#3a1a07 0,transparent 60%)}
+#contact .lead{margin:14px auto 26px}
+#contact .links{justify-content:center}
+#done{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--or);color:#111;border-radius:16px;padding:14px 16px;max-width:290px;font-size:14px;transform:translateY(160%);transition:transform .5s;box-shadow:0 16px 40px #000a}
+#done.show{transform:none}#done a{color:#111;font-weight:800}
+footer{padding:24px;text-align:center;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="tracker"><div class="in">
+  <b>Abrar Hussain</b>
+  <div id="bar"><i></i></div>
+  <div id="dots"></div>
+  <span id="count">Tour 0/8</span>
+  <a class="btn cta" href="#contact">Hire me</a>
+</div></div>
+
+<section id="hero" data-tour="Start"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Supply chain · Inventory · Demand planning · AI automation</div>
+    <h1>I turn stock, sales and logistics into <em>decisions</em>.</h1>
+    <p class="lead">12+ years in retail and warehouse operations, now building Power BI, SQL, Python and AI tools. Take the 2-minute tour: six chapters, three live planning labs and eleven projects.</p>
+    <div class="hero-cta"><a class="btn" href="#ch1">Start the tour ↓</a><a class="btn ghost" href="warehouse-3d.html">Explore the 3D warehouse</a></div>
+    <div class="chips"><span>Power BI</span><span>SQL</span><span>Python</span><span>Demand planning</span><span>Warehouse</span><span>n8n · AI agents</span></div>
+  </div>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <img id="fallback" src="assets/scenes/logistics-center.webp" alt="Isometric logistics centre">
+    <div class="float a">Inventory accuracy<b>95%</b></div>
+    <div class="float b">OTIF<b>91.5%</b></div>
+    <div class="float c">Stock-outs<b>−18%</b></div>
+  </div>
+</div></section>
+
+<section id="nums"><div class="wrap"><div class="nums">
+  <div class="num"><b data-n="50" data-s="%">0</b><span>shrinkage reduced</span></div>
+  <div class="num"><b data-n="90" data-s="%">0</b><span>damages reduced</span></div>
+  <div class="num"><b data-n="40" data-s="%">0</b><span>less reporting time</span></div>
+  <div class="num"><b data-n="18" data-s="%">0</b><span>fewer stock-outs</span></div>
+  <div class="num"><b data-n="40" data-s="+">0</b><span>stores supported</span></div>
+</div></div></section>
+
+<!-- chapters -->
+<section class="chapter" id="ch1" data-tour="1 Sales"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">01</div><div class="eyebrow">Sales &amp; merchandising</div>
+    <h2>Know what sells, where and why.</h2>
+    <p class="lead">Every plan starts at the till. I read sell-through, margin and assortment so stock follows demand instead of habit.</p>
+    <ul class="did"><li>Sales and assortment dashboards in Power BI</li><li>Sell-through, GMROI and stock cover by category</li><li>Merchandise and assortment planning</li></ul>
+    <div class="links"><a class="btn" href="case-merchandising.html">Merchandising case</a><a class="btn ghost" href="case-ecommerce.html">E-commerce case</a></div></div>
+  <div class="tilt"><img src="assets/scenes/retail-store.webp" alt="Isometric retail store with replenishment arriving" loading="lazy"><div class="cap">Process layout: store replenishment flow. Illustration.</div></div>
+</div></section>
+
+<section class="chapter flip" id="ch2" data-tour="2 Demand"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">02</div><div class="eyebrow">Demand planning &amp; forecasting</div>
+    <h2>Empty shelves are a forecasting problem.</h2>
+    <p class="lead">Seasonality, trend and promotions get modelled, then checked against forecast accuracy (MAPE) every cycle.</p>
+    <ul class="did"><li>Python / SARIMAX forecasting and MAPE tracking</li><li>Replenishment rules, safety stock and reorder points</li><li>Root-cause analysis on stock-outs</li></ul>
+    <div class="result">Stock-outs fell 18% in a year while sales grew 41%</div><br>
+    <div class="links"><a class="btn" href="#labs">Try the forecast lab ↓</a></div></div>
+  <div class="tilt"><img src="assets/scenes/stockout-store.webp" alt="Isometric store with low stock and sales in progress" loading="lazy"><div class="cap">What a stock-out looks like on the floor. Illustration.</div></div>
+</div></section>
+
+<section class="chapter" id="ch3" data-tour="3 Inventory"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">03</div><div class="eyebrow">Inventory control</div>
+    <h2>Right stock, right place, right cost.</h2>
+    <p class="lead">Accuracy, turnover and days of cover are tracked together, because cutting stock without watching service just moves the problem.</p>
+    <ul class="did"><li>ABC analysis, slow-moving and obsolete stock review</li><li>Cycle counts and physical inventories, stock valuation</li><li>Inventory turnover, DIO and accuracy KPIs</li></ul>
+    <div class="result">Shrinkage −50% · damages −90%</div><br>
+    <div class="links"><a class="btn" href="supply-chain-interactive.html">Live KPI dashboard</a><a class="btn ghost" href="replenishment-sim.html">Replenishment simulator</a></div></div>
+  <div class="tilt"><a href="supply-chain-interactive.html"><img src="09-Supply-Chain-Analytics/Screenshots/01-Executive-Overview.png" alt="Power BI supply chain executive overview" loading="lazy"></a><div class="cap">Power BI report. Tap to open the interactive web version (practice data).</div></div>
+</div></section>
+
+<section class="chapter flip" id="ch4" data-tour="4 Warehouse"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">04</div><div class="eyebrow">Warehouse operations</div>
+    <h2>Flow beats floor space.</h2>
+    <p class="lead">Receiving, put-away, picking, packing and dispatch designed around travel distance, dock time and location accuracy.</p>
+    <ul class="did"><li>Receiving, put-away and location control</li><li>Picking, packing and dispatch paperwork</li><li>Consolidation and dock scheduling logic</li></ul>
+    <div class="links"><a class="btn" href="case-consolidation.html">Consolidation simulator</a><a class="btn ghost" href="warehouse-3d.html">3D slotting explorer</a></div></div>
+  <div class="tilt"><img src="assets/scenes/logistics-center.webp" alt="Isometric fulfilment centre with conveyor, forklift and docks" loading="lazy"><div class="cap">Process layout: inbound → storage → outbound. Illustration.</div></div>
+</div></section>
+
+<section class="chapter" id="ch5" data-tour="5 Logistics"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">05</div><div class="eyebrow">Transport &amp; logistics</div>
+    <h2>Every euro of freight has a story.</h2>
+    <p class="lead">Carrier cost, expedited freight, OTIF and returns analysed so negotiations and routing are based on numbers.</p>
+    <ul class="did"><li>Freight optimisation and carrier negotiation analytics</li><li>OTIF, lead time and cycle-time monitoring</li><li>Reverse logistics: returns by reason and category</li></ul>
+    <div class="links"><a class="btn" href="case-freight.html">Freight optimisation</a><a class="btn ghost" href="case-carrier.html">Carrier negotiation</a></div></div>
+  <div class="tilt"><img src="04-Logistics-Analytics/Screenshots/01-Logistics-Overview.png" alt="Power BI logistics overview" loading="lazy"><div class="cap">Logistics Overview, Power BI.</div></div>
+</div></section>
+
+<section class="chapter flip" id="ch6" data-tour="6 AI"><div class="wrap ch-grid">
+  <div class="txt"><div class="step">06</div><div class="eyebrow">AI &amp; automation</div>
+    <h2>Let the routine work run itself.</h2>
+    <p class="lead">I build assistants and automations on top of the same data: ask a question in plain language, get the KPI, the chart and the next action.</p>
+    <ul class="did"><li>Retail AI Assistant on a SQL data warehouse</li><li>Agent Abrar: an AI agent for planning questions</li><li>n8n workflows and local models (Ollama)</li></ul>
+    <div class="links"><a class="btn" href="case-retail-assistant.html">Retail AI Assistant</a><a class="btn ghost" href="case-agent.html">Agent Abrar</a></div></div>
+  <div class="tilt"><video src="assets/videos/retail-assistant.mp4" poster="assets/videos/retail-assistant.jpg" muted loop playsinline controls preload="none" style="width:100%;border-radius:18px;box-shadow:0 30px 60px #000a;background:#000"></video><div class="cap">Retail AI Assistant demo.</div></div>
+</div></section>
+
+<!-- labs -->
+<section id="labs" data-tour="7 Labs"><div class="wrap">
+  <div class="eyebrow">Live planning labs</div>
+  <h2>Don't take my word for it. Play with the maths.</h2>
+  <p class="lead">Three small tools I use in real planning work. All data here is simulated.</p>
+
+  <div class="lab">
+    <h3>1 · Safety stock &amp; reorder point</h3><p class="d">Change demand, variability, lead time and service level.</p>
+    <div class="lab-grid"><div class="ctl">
+      <label>Average daily demand <output id="o1"></output></label><input type="range" id="r1" min="5" max="500" value="120">
+      <label>Demand std. deviation (daily) <output id="o2"></output></label><input type="range" id="r2" min="0" max="150" value="35">
+      <label>Lead time (days) <output id="o3"></output></label><input type="range" id="r3" min="1" max="45" value="9">
+      <label>Service level <output id="o4"></output></label><input type="range" id="r4" min="80" max="99.5" step=".5" value="95">
+    </div><div><div class="res"><div><small>Safety stock</small><b id="ss"></b></div><div><small>Reorder point</small><b id="rop"></b></div><div><small>z-score</small><b id="z"></b></div></div>
+    <canvas class="ch" id="cv1" style="margin-top:12px;height:200px"></canvas>
+    <div class="note">SS = z × σ × √L · ROP = demand × L + SS. The chart shows stock draining and being reordered at the ROP.</div></div></div>
+  </div>
+
+  <div class="lab">
+    <h3>2 · Forecast lab</h3><p class="d">Three methods on a seasonal demand series, scored by MAPE on the last 12 months.</p>
+    <div class="lab-grid"><div class="ctl">
+      <label>Method</label><select id="fm"><option value="ma">Moving average</option><option value="es">Exponential smoothing</option><option value="sn">Seasonal naive</option></select>
+      <label id="fpl">Window <output id="fpo"></output></label><input type="range" id="fp" min="2" max="12" value="3">
+      <div class="res" style="grid-template-columns:1fr"><div><small>MAPE (last 12 months)</small><b id="mape"></b></div></div>
+    </div><div><canvas class="ch" id="cv2"></canvas><div class="note">White: actual · orange: forecast. Try seasonal naive: it wins when seasonality is strong.</div></div></div>
+  </div>
+
+  <div class="lab">
+    <h3>3 · ABC / Pareto</h3><p class="d">Which SKUs deserve the attention? Move the thresholds.</p>
+    <div class="lab-grid"><div class="ctl">
+      <label>Class A up to <output id="oa"></output></label><input type="range" id="ra" min="50" max="90" value="80">
+      <label>Class B up to <output id="ob"></output></label><input type="range" id="rb" min="85" max="99" value="95">
+      <div class="res" style="grid-template-columns:1fr 1fr 1fr"><div><small>A SKUs</small><b id="na"></b></div><div><small>B SKUs</small><b id="nb"></b></div><div><small>C SKUs</small><b id="nc"></b></div></div>
+    </div><div><canvas class="ch" id="cv3"></canvas><div class="note">60 simulated SKUs ranked by revenue. Cumulative revenue line in white.</div></div></div>
+  </div>
+</div></section>
+
+<!-- projects -->
+<section id="projects" data-tour="8 Projects"><div class="wrap">
+  <div class="eyebrow">Project wall</div>
+  <h2>Everything I've built.</h2>
+  <p class="lead">Practice or illustrative data. Simulated savings are not realised financial results.</p>
+  <div class="pgrid">
+    <a class="pc hot" href="supply-chain-interactive.html"><span class="tag">New · Interactive</span><h3>Supply Chain Live Dashboard</h3><p>Click-to-filter KPI report with EN/IT toggle. No Power BI licence needed.</p><span class="go">Open →</span></a>
+    <a class="pc hot" href="warehouse-3d.html"><span class="tag">New · 3D · Warehouse</span><h3>3D Slotting Explorer</h3><p>Rotate a 216-bay warehouse and see how slotting cuts pick travel.</p><span class="go">Open →</span></a>
+    <a class="pc hot" href="replenishment-sim.html"><span class="tag">New · Inventory</span><h3>Replenishment Simulator</h3><p>Monte Carlo test of reorder point, periodic review and min/max.</p><span class="go">Open →</span></a>
+    <a class="pc" href="case-retail-assistant.html"><span class="tag">AI</span><h3>Retail AI Assistant</h3><p>Ask the data warehouse questions in plain language.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-agent.html"><span class="tag">AI</span><h3>Agent Abrar</h3><p>An AI agent for inventory and planning questions.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-logistics.html"><span class="tag">Logistics</span><h3>Logistics Intelligence</h3><p>Shipments, cost and service in one view.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-freight.html"><span class="tag">Logistics</span><h3>Freight Optimisation</h3><p>Where freight spend leaks and how to fix it.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-consolidation.html"><span class="tag">Warehouse</span><h3>Consolidation Simulator</h3><p>Shipment consolidation scenarios with savings.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-carrier.html"><span class="tag">Procurement</span><h3>Carrier Negotiation</h3><p>Fact base for carrier rate talks.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-merchandising.html"><span class="tag">Sales</span><h3>Merchandising Analytics</h3><p>Assortment plan, merchandise planning, sales analysis.</p><span class="go">Case study →</span></a>
+    <a class="pc" href="case-ecommerce.html"><span class="tag">Sales</span><h3>E-commerce Analytics</h3><p>Retail sales analytics in Power BI.</p><span class="go">Case study →</span></a>
+  </div>
+</div></section>
+
+<section id="contact" data-tour="Contact"><div class="wrap">
+  <div class="eyebrow">Let's talk</div>
+  <h2>Looking for an inventory, planning or supply chain analyst?</h2>
+  <p class="lead">Available immediately. Remote or hybrid across Europe, on-site in Sicily (Vittoria area). English and Italian (A2, improving).</p>
+  <div class="links"><a class="btn" href="mailto:abrardogar024@gmail.com?subject=Opportunity%20for%20Abrar%20Hussain">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/abrar-hussain-3a75a0312/">LinkedIn</a><a class="btn ghost" href="assets/Abrar-Hussain-CV.pdf">Download CV</a><a class="btn ghost" href="https://github.com/abrar-hussain510">GitHub</a></div>
+</div></section>
+<footer>© Abrar Hussain · Built with HTML, Three.js and GSAP (open source). All project data is practice data.</footer>
+
+<div id="done">🎉 Tour complete! You've seen it all. <a href="#contact">Let's talk →</a></div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+/* ---------- 3D hero ---------- */
+(function(){
+ const cv=$("gl");let ok=true;
+ try{ if(!window.THREE) throw 0; var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ok=false}
+ if(!ok){cv.style.display="none";$("fallback").style.display="block";return}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene();
+ const cam=new THREE.OrthographicCamera(-9,9,7,-7,.1,100);
+ cam.position.set(14,12,14);cam.lookAt(0,0,0);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x554433,.85));
+ const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(8,14,6);scene.add(sun);
+ const M=(c,r=.7)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+ const mat={dark:M(0x17171b),or:M(0xff6a1a,.5),floor:M(0xece8e2,.9),box:M(0xc9985f,.8),box2:M(0xdcb47c,.8),white:M(0xf6f3ee,.6),belt:M(0x26262c),black:M(0x0e0e10)};
+ const g=new THREE.Group();scene.add(g);
+ const add=(w,h,d,m,x,y,z,p=g)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
+ add(14,.7,10,mat.dark,0,-.35,0);add(14.15,.12,10.15,mat.or,0,-.1,0);add(13.4,.12,9.4,mat.floor,0,.05,0);
+ // back walls
+ add(13.4,2.4,.25,M(0xf3efe9),0,1.3,-4.7);add(.25,2.4,9.4,M(0xf3efe9),-6.7,1.3,0);
+ // racks along left wall
+ const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ for(let i=0;i<5;i++){
+  const x=-4.6+i*1.9,z=-3.8;
+  for(let l=0;l<4;l++){
+   add(1.7,.07,1.2,mat.or,x,.55+l*.62,z);
+   for(let b=0;b<3;b++) if(rnd()>.15) add(.5,.42,.55,rnd()>.5?mat.box:mat.box2,x-.55+b*.55,.8+l*.62,z);
+  }
+  [[-.85,-.55],[.85,-.55],[-.85,.55],[.85,.55]].forEach(([dx,dz])=>add(.07,2.6,.07,mat.dark,x+dx,1.3,z+dz));
+ }
+ // pallets
+ for(let i=0;i<4;i++){add(.9,.12,.9,M(0x9a7040),-4.8+i*1.1,.14,-1.2);add(.8,.5,.8,i%2?mat.box:mat.box2,-4.8+i*1.1,.45,-1.2)}
+ // conveyor + moving boxes
+ add(5.2,.28,.8,mat.belt,.8,.55,.6);[-1.6,3.2].forEach(x=>add(.12,.55,.12,mat.dark,x,.28,.6));
+ const belts=[];for(let i=0;i<5;i++){const b=add(.5,.4,.5,mat.box,-1.6+i*1.04,.9,.6);belts.push(b)}
+ // dock + truck
+ add(3.8,.03,2,M(0x3a3a42),4.4,.12,3.3,g);
+ const truck=new THREE.Group();g.add(truck);truck.position.set(4.1,0,3.2);
+ add(3.4,1.7,1.7,mat.white,-.2,1.05,0,truck);add(1.05,1.25,1.6,mat.or,2.0,.9,0,truck);add(.5,.5,1.62,M(0x20303a),2.2,1.2,0,truck);
+ [-1.2,.3,2.0].forEach(x=>[-.85,.85].forEach(z=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.25,18),mat.black);w.rotation.x=Math.PI/2;w.position.set(x,.38,z);truck.add(w)}));
+ add(.12,1.2,1.4,mat.or,-1.75,1.05,0,truck);
+ // forklift
+ const fk=new THREE.Group();g.add(fk);add(.9,.5,.7,mat.or,0,.45,0,fk);add(.12,1.2,.6,mat.dark,.55,.85,0,fk);add(.7,.05,.5,mat.dark,.9,.35,0,fk);
+ const fb=add(.45,.4,.45,mat.box,.9,.6,0,fk);
+ // retail shelves + register
+ for(let i=0;i<2;i++){add(2.6,.9,.45,mat.dark,-3+i*0,.5,2.3+i*1.2);add(2.5,.1,.5,mat.or,-3,.98,2.3+i*1.2)}
+ add(1.6,.8,.7,mat.white,-.3,.5,3.7);add(.5,.4,.05,mat.dark,-.3,1.1,3.7);
+ for(let i=0;i<14;i++)add(.22,.3,.22,[mat.box,mat.or,mat.white][i%3],-4.1+(i%7)*.4,1.15,2.3+Math.floor(i/7)*1.2);
+ // fit & interact
+ let tx=0,ty=0,vis=true;
+ const stage=$("stage");
+ stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const a=w/h,s=7.6;cam.left=-s*a;cam.right=s*a;cam.top=s;cam.bottom=-s;cam.updateProjectionMatrix()}
+ addEventListener("resize",size);size();
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let t0=performance.now();
+ (function loop(){
+  requestAnimationFrame(loop);if(!vis)return;
+  const t=(performance.now()-t0)/1000;
+  if(!still){
+   g.rotation.y+=((-.35+tx*.6+Math.sin(t*.25)*.12)-g.rotation.y)*.05;
+   g.rotation.x+=((ty*.12)-g.rotation.x)*.05;
+   belts.forEach((b,i)=>{b.position.x=-1.6+((i*1.04+t*.7)%5.2)});
+   fk.position.set(-2.2+Math.sin(t*.5)*1.2,0,-.5);fk.rotation.y=Math.cos(t*.5)>0?0:Math.PI;
+   truck.position.x=4.1+Math.sin(t*.4)*.12;
+  }
+  renderer.render(scene,cam);
+ })();
+})();
+
+/* ---------- counters + tour tracker ---------- */
+const secs=[...document.querySelectorAll("[data-tour]")];
+const seen=new Set();
+const dots=$("dots");secs.forEach((s,i)=>{const a=document.createElement("a");a.href="#"+s.id;a.title=s.dataset.tour;dots.appendChild(a)});
+function mark(){ $("bar").firstChild.style.width=(seen.size/secs.length*100)+"%";$("count").textContent="Tour "+seen.size+"/"+secs.length;
+ [...dots.children].forEach((d,i)=>d.classList.toggle("on",seen.has(secs[i].id)));
+ if(seen.size===secs.length)$("done").classList.add("show")}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.add(e.target.id);mark()}}),{threshold:.35}).observe&&
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.add(e.target.id);mark()}}),{threshold:.3});secs.forEach(s=>io.observe(s))})();
+mark();
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,o={v:0};
+  ScrollTrigger.create({trigger:el,start:"top 90%",once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.6,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v)+el.dataset.s})})});
+ gsap.utils.toArray(".chapter .txt, .chapter .tilt, .pc, .lab").forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+}else document.querySelectorAll("[data-n]").forEach(el=>el.textContent=el.dataset.n+el.dataset.s);
+/* 3D tilt on images */
+document.querySelectorAll(".tilt").forEach(w=>{const im=w.querySelector("img,video");if(!im)return;
+ w.addEventListener("pointermove",e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) scale(1.02)`});
+ w.addEventListener("pointerleave",()=>im.style.transform="")});
+
+/* ---------- labs ---------- */
+function setup(c){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
+function zOf(p){const q=p>=.5?1-p:p,t=Math.sqrt(-2*Math.log(q));const z=t-(2.515517+.802853*t+.010328*t*t)/(1+1.432788*t+.189269*t*t+.001308*t*t*t);return p>=.5?z:-z}
+function axes(x,w,h,pl=42,pb=22){x.strokeStyle="#2a2a33";x.fillStyle="#a09fab";x.font="11px system-ui";x.lineWidth=1}
+// lab 1
+function lab1(){
+ const d=+$("r1").value,s=+$("r2").value,L=+$("r3").value,sl=+$("r4").value/100;
+ $("o1").textContent=d;$("o2").textContent=s;$("o3").textContent=L+" d";$("o4").textContent=sl*100+"%";
+ const z=zOf(sl),ss=z*s*Math.sqrt(L),rop=d*L+ss;
+ $("ss").textContent=Math.round(ss);$("rop").textContent=Math.round(rop);$("z").textContent=z.toFixed(2);
+ const {x,w,h}=setup($("cv1"));const Q=d*L*2,top=rop+Q,pl=10,days=60,px=i=>pl+(w-pl-8)*i/days,py=v=>h-18-(h-34)*v/top;
+ // simulate deterministic
+ let inv=top,pend=[],pts=[],r=7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let i=0;i<=days;i++){pts.push(inv);const dem=Math.max(0,d+(rn()+rn()+rn()-1.5)*2*s);pend=pend.filter(p=>{if(p.t===i){inv+=p.q;return false}return true});inv-=dem;if(inv<0)inv=0;
+  if(inv<=rop&&!pend.length)pend.push({t:i+L,q:Q})}
+ x.strokeStyle="#ff6a1a55";x.setLineDash([5,4]);x.beginPath();x.moveTo(pl,py(rop));x.lineTo(w-8,py(rop));x.stroke();x.setLineDash([]);
+ x.fillStyle="#ff9a5c";x.font="11px system-ui";x.fillText("Reorder point "+Math.round(rop),pl+4,py(rop)-5);
+ x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();pts.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke();
+}
+["r1","r2","r3","r4"].forEach(i=>$(i).addEventListener("input",lab1));
+// lab 2
+const series=(()=>{let r=11;const rn=()=>(r=(r*16807)%2147483647)/2147483647;return Array.from({length:36},(_,i)=>Math.round(1000+i*7+260*Math.sin(2*Math.PI*(i%12)/12-1.2)+(rn()-.5)*120))})();
+function lab2(){
+ const m=$("fm").value,p=+$("fp").value;
+ $("fpl").firstChild.textContent=m==="ma"?"Window (months) ":m==="es"?"Alpha ×10 ":"";$("fp").style.display=m==="sn"?"none":"block";$("fpl").style.display=m==="sn"?"none":"flex";
+ $("fpo").textContent=m==="es"?(p/12*1).toFixed(2):p;
+ const a=Math.min(.95,p/12),f=Array(36).fill(null);let lv=series[0];
+ for(let i=1;i<36;i++){
+  if(m==="ma"){if(i>=p)f[i]=series.slice(i-p,i).reduce((s,v)=>s+v)/p}
+  else if(m==="es"){f[i]=lv;lv=a*series[i]+(1-a)*lv}
+  else if(i>=12)f[i]=series[i-12];
+ }
+ let e=0,n=0;for(let i=24;i<36;i++)if(f[i]!=null){e+=Math.abs(series[i]-f[i])/series[i];n++}
+ $("mape").textContent=n?(e/n*100).toFixed(1)+"%":"n/a";
+ const {x,w,h}=setup($("cv2"));const mn=600,mx=1600,pl=36,px=i=>pl+(w-pl-10)*i/35,py=v=>h-22-(h-34)*(v-mn)/(mx-mn);
+ x.fillStyle="#a09fab";x.font="11px system-ui";x.strokeStyle="#22222a";
+ [600,900,1200,1500].forEach(v=>{x.beginPath();x.moveTo(pl,py(v));x.lineTo(w-8,py(v));x.stroke();x.fillText(v,2,py(v)+4)});
+ x.fillStyle="#ff6a1a14";x.fillRect(px(24),8,px(35)-px(24),h-30);x.fillStyle="#a09fab";x.fillText("scored period",px(24)+6,20);
+ const line=(arr,c,wd)=>{x.strokeStyle=c;x.lineWidth=wd;x.beginPath();let s=false;arr.forEach((v,i)=>{if(v==null)return;s?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v));s=true});x.stroke()};
+ line(series,"#fff",2);line(f,"#ff6a1a",2.5);
+}
+$("fm").addEventListener("change",lab2);$("fp").addEventListener("input",lab2);
+// lab 3
+const skus=(()=>{let r=5;const rn=()=>(r=(r*16807)%2147483647)/2147483647;return Array.from({length:60},(_,i)=>Math.round(9000/Math.pow(i+1,1.05)*(.85+.3*rn()))).sort((a,b)=>b-a)})();
+function lab3(){
+ let a=+$("ra").value,b=+$("rb").value;if(b<=a){b=a+1;$("rb").value=b}
+ $("oa").textContent=a+"%";$("ob").textContent=b+"%";
+ const tot=skus.reduce((s,v)=>s+v),cum=[];skus.reduce((s,v,i)=>(cum[i]=(s+v)/tot*100,s+v),0);
+ let cA=0,cB=0,cC=0;const cls=cum.map((c,i)=>{const prev=i?cum[i-1]:0;return prev<a?"A":prev<b?"B":"C"});
+ cls.forEach(c=>c==="A"?cA++:c==="B"?cB++:cC++);$("na").textContent=cA;$("nb").textContent=cB;$("nc").textContent=cC;
+ const {x,w,h}=setup($("cv3")),pl=34,bw=(w-pl-10)/skus.length,mx=skus[0],col={A:"#ff6a1a",B:"#ff9a5c88",C:"#55556044"};
+ skus.forEach((v,i)=>{x.fillStyle=col[cls[i]];const bh=(h-30)*v/mx;x.fillRect(pl+i*bw+1,h-20-bh,bw-2,bh)});
+ x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();cum.forEach((c,i)=>{const X=pl+i*bw+bw/2,Y=h-20-(h-30)*c/100;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+ x.fillStyle="#a09fab";x.font="11px system-ui";x.fillText("100%",2,14);x.fillText("0",12,h-22);
+}
+$("ra").addEventListener("input",lab3);$("rb").addEventListener("input",lab3);
+function labs(){lab1();lab2();lab3()}
+labs();addEventListener("resize",labs);
+</script>
+</body>
+</html>
