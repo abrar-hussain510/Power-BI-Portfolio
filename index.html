@@ -128,10 +128,30 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
 .road .e{top:4px;left:-120px;animation:drv 11s linear infinite}.road .w{bottom:4px;right:-120px;transform:scaleX(-1);animation:drvw 14s linear infinite;animation-delay:-5s}
 .road .e2{top:4px;left:-120px;animation:drv 16s linear infinite;animation-delay:-9s}
 @keyframes drv{to{left:105%}}@keyframes drvw{to{right:105%}}
+
+html{background:#0b0b0f}body{background:transparent}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+body>section,body>.road,footer{position:relative;z-index:1}
+#hero{background:linear-gradient(90deg,#0b0b0fd9,#0b0b0f66 55%,transparent),radial-gradient(ellipse at 75% 40%,#2a160888 0,transparent 55%)}
+.chapter,.chapter:nth-of-type(odd){background:linear-gradient(90deg,#0b0b0fcc,#0b0b0f73 55%,#0b0b0f8c)}
+.chapter.flip,.chapter.flip:nth-of-type(odd){background:linear-gradient(270deg,#0b0b0fcc,#0b0b0f73 55%,#0b0b0f8c)}
+#labs,#projects{background:#0b0b0fe6}footer{background:#0b0b0f}
+.chapter .lead,.chapter h2{text-shadow:0 2px 12px #000}
+.holo{position:relative;margin:16px 0 20px;padding:14px 16px 12px;border:1px solid #5ef2ff66;border-radius:14px;background:linear-gradient(160deg,#0d2a3080,#0b0b0f99);box-shadow:0 0 28px #5ef2ff22,inset 0 0 30px #5ef2ff12;overflow:hidden;transform-style:preserve-3d;transition:transform .2s;animation:hflick 6s infinite}
+.holo:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#5ef2ff12 0 1px,transparent 1px 4px);pointer-events:none}
+.holo:after{content:"";position:absolute;left:0;right:0;height:40px;top:-40px;background:linear-gradient(#5ef2ff00,#5ef2ff33,#5ef2ff00);animation:hscan 4.5s linear infinite;pointer-events:none}
+@keyframes hscan{to{top:110%}}@keyframes hflick{0%,94%,100%{opacity:1}95%{opacity:.82}97%{opacity:.95}}
+.holo .ht{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#5ef2ff;margin-bottom:8px}
+.holo .ht i{width:8px;height:8px;border-radius:50%;background:#5ef2ff;box-shadow:0 0 10px #5ef2ff;animation:blink 1.2s infinite}
+.holo .hr{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:6px 0;border-top:1px dashed #5ef2ff33;font-size:13.5px;color:#d7f7fb;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.holo .hr b{color:var(--or2);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.holo.in .hr{opacity:1;transform:none}.holo.in .hr:nth-of-type(2){transition-delay:.25s}.holo.in .hr:nth-of-type(3){transition-delay:.5s}.holo.in .hr:nth-of-type(4){transition-delay:.75s}
+.holo .hn{position:absolute;right:12px;top:10px;font-size:10.5px;color:#5ef2ff99}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="world"></canvas>
 
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="trk" viewBox="0 0 120 50"><rect x="2" y="6" width="74" height="30" rx="4" fill="#f6f3ee"/><rect x="2" y="26" width="74" height="4" fill="#ff6a1a"/><path d="M78 14h22l14 12v10H78z" fill="#ff6a1a"/><path d="M92 18h8l8 8H92z" fill="#20303a"/><circle cx="22" cy="40" r="7" fill="#0c0c0e"/><circle cx="50" cy="40" r="7" fill="#0c0c0e"/><circle cx="98" cy="40" r="7" fill="#0c0c0e"/></symbol></defs></svg><div id="tracker"><div class="in">
   <b>Abrar Hussain</b>
@@ -175,6 +195,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Know what sells, where and why.</h2>
     <p class="lead">Every plan starts at the till. I read sell-through, margin and assortment so stock follows demand instead of habit.</p>
     <ul class="did"><li>Sales and assortment dashboards in Power BI</li><li>Sell-through, GMROI and stock cover by category</li><li>Merchandise and assortment planning</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-1</span><div class="ht"><i></i>Insight · Sales &amp; merchandising</div><div class="hr"><b>Impact</b><span>Weekly sell-through, margin and assortment visibility across 40+ stores.</span></div><div class="hr"><b>Strategy</b><span>Rank categories by sell-through and GMROI; trim the long tail; keep A-items always on shelf.</span></div><div class="hr"><b>Suggestion</b><span>Protect availability of best sellers before every promotion.</span></div></div>
     <div class="links"><a class="btn" href="case-merchandising.html">Merchandising case</a><a class="btn ghost" href="case-ecommerce.html">E-commerce case</a></div></div>
   <div class="tilt"><img src="assets/scenes/retail-store.webp" alt="Isometric retail store with replenishment arriving" loading="lazy"><div class="cap">Process layout: store replenishment flow. Illustration.</div></div>
 </div></section>
@@ -185,6 +206,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Empty shelves are a forecasting problem.</h2>
     <p class="lead">Seasonality, trend and promotions get modelled, then checked against forecast accuracy (MAPE) every cycle.</p>
     <ul class="did"><li>Python / SARIMAX forecasting and MAPE tracking</li><li>Replenishment rules, safety stock and reorder points</li><li>Root-cause analysis on stock-outs</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-2</span><div class="ht"><i></i>Insight · Demand planning</div><div class="hr"><b>Impact</b><span>Stock-outs −18% in a year while sales grew 41%.</span></div><div class="hr"><b>Strategy</b><span>Seasonal forecast per category, MAPE tracked every cycle, exceptions reviewed weekly.</span></div><div class="hr"><b>Suggestion</b><span>Pick the method per category: seasonal naive when seasonality is strong, smoothing when it is not.</span></div></div>
     <div class="result">Stock-outs fell 18% in a year while sales grew 41%</div><br>
     <div class="links"><a class="btn" href="#labs">Try the forecast lab ↓</a></div></div>
   <div class="tilt"><img src="assets/scenes/stockout-store.webp" alt="Isometric store with low stock and sales in progress" loading="lazy"><div class="cap">What a stock-out looks like on the floor. Illustration.</div></div>
@@ -196,6 +218,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Right stock, right place, right cost.</h2>
     <p class="lead">Accuracy, turnover and days of cover are tracked together, because cutting stock without watching service just moves the problem.</p>
     <ul class="did"><li>ABC analysis, slow-moving and obsolete stock review</li><li>Cycle counts and physical inventories, stock valuation</li><li>Inventory turnover, DIO and accuracy KPIs</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-3</span><div class="ht"><i></i>Insight · Inventory control</div><div class="hr"><b>Impact</b><span>Shrinkage −50% and damages −90%.</span></div><div class="hr"><b>Strategy</b><span>ABC-based cycle counts, safety stock and reorder points, review of slow and obsolete stock.</span></div><div class="hr"><b>Suggestion</b><span>Count A-items monthly, B quarterly, C twice a year, and fix root causes, not just counts.</span></div></div>
     <div class="result">Shrinkage −50% · damages −90%</div><br>
     <div class="links"><a class="btn" href="supply-chain-interactive.html">Live KPI dashboard</a><a class="btn ghost" href="replenishment-sim.html">Replenishment simulator</a></div></div>
   <div class="tilt"><a href="supply-chain-interactive.html"><img src="09-Supply-Chain-Analytics/Screenshots/01-Executive-Overview.png" alt="Power BI supply chain executive overview" loading="lazy"></a><div class="cap">Power BI report. Tap to open the interactive web version (practice data).</div></div>
@@ -207,6 +230,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Flow beats floor space.</h2>
     <p class="lead">Receiving, put-away, picking, packing and dispatch designed around travel distance, dock time and location accuracy.</p>
     <ul class="did"><li>Receiving, put-away and location control</li><li>Picking, packing and dispatch paperwork</li><li>Consolidation and dock scheduling logic</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-4</span><div class="ht"><i></i>Insight · Warehouse flow</div><div class="hr"><b>Impact</b><span>Simulated slotting cut average pick travel by about 37%.</span></div><div class="hr"><b>Strategy</b><span>Fast movers near the dock at waist height; consolidation to cut handling touches.</span></div><div class="hr"><b>Suggestion</b><span>Re-slot every quarter as demand mix changes; track travel per pick as a KPI.</span></div></div>
     <div class="links"><a class="btn" href="case-consolidation.html">Consolidation simulator</a><a class="btn ghost" href="warehouse-3d.html">3D slotting explorer</a></div></div>
   <div class="tilt"><img src="assets/scenes/logistics-center.webp" alt="Isometric fulfilment centre with conveyor, forklift and docks" loading="lazy"><div class="cap">Process layout: inbound → storage → outbound. Illustration.</div></div>
 </div></section>
@@ -217,6 +241,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Every euro of freight has a story.</h2>
     <p class="lead">Carrier cost, expedited freight, OTIF and returns analysed so negotiations and routing are based on numbers.</p>
     <ul class="did"><li>Freight optimisation and carrier negotiation analytics</li><li>OTIF, lead time and cycle-time monitoring</li><li>Reverse logistics: returns by reason and category</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-5</span><div class="ht"><i></i>Insight · Transport &amp; logistics</div><div class="hr"><b>Impact</b><span>Cost, OTIF and lead time visible by carrier, month and lane.</span></div><div class="hr"><b>Strategy</b><span>Benchmark carriers, consolidate shipments, watch expedited freight share.</span></div><div class="hr"><b>Suggestion</b><span>Cap expedited freight at a set % of spend and negotiate with the fact base.</span></div></div>
     <div class="links"><a class="btn" href="case-freight.html">Freight optimisation</a><a class="btn ghost" href="case-carrier.html">Carrier negotiation</a></div></div>
   <div class="tilt"><img src="04-Logistics-Analytics/Screenshots/01-Logistics-Overview.png" alt="Power BI logistics overview" loading="lazy"><div class="cap">Logistics Overview, Power BI.</div></div>
 </div></section>
@@ -227,6 +252,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
     <h2>Let the routine work run itself.</h2>
     <p class="lead">I build assistants and automations on top of the same data: ask a question in plain language, get the KPI, the chart and the next action.</p>
     <ul class="did"><li>Retail AI Assistant on a SQL data warehouse</li><li>Agent Abrar: an AI agent for planning questions</li><li>n8n workflows and local models (Ollama)</li></ul>
+    <div class="holo" data-holo><span class="hn">HOLO-6</span><div class="ht"><i></i>Insight · AI &amp; automation</div><div class="hr"><b>Impact</b><span>Reporting time cut by about 40%.</span></div><div class="hr"><b>Strategy</b><span>Put KPIs behind a plain-language assistant on the SQL warehouse; automate routine alerts.</span></div><div class="hr"><b>Suggestion</b><span>Next step: schedule a daily KPI digest and stock-out alerts with n8n.</span></div></div>
     <div class="links"><a class="btn" href="case-retail-assistant.html">Retail AI Assistant</a><a class="btn ghost" href="case-agent.html">Agent Abrar</a></div></div>
   <div class="tilt"><video src="assets/videos/retail-assistant.mp4" poster="assets/videos/retail-assistant.jpg" muted loop playsinline controls preload="none" style="width:100%;border-radius:18px;box-shadow:0 30px 60px #000a;background:#000"></video><div class="cap">Retail AI Assistant demo.</div></div>
 </div></section>
@@ -303,6 +329,7 @@ section{scroll-snap-align:start;scroll-margin-top:50px}
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/network.js"></script>
+<script src="assets/world.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -410,6 +437,11 @@ function stopAuto(){if(!auto)return;auto=false;clearTimeout(autoT);$("auto").tex
 $("auto").onclick=()=>{if(auto){stopAuto();return}auto=true;$("auto").textContent="⏸ Stop tour";let i=1;
  (function step(){if(!auto)return;if(i>=secs.length){stopAuto();return}
   secs[i].scrollIntoView({behavior:"smooth"});const dwell=secs[i].id==="labs"?9000:secs[i].id==="projects"?8000:6500;i++;autoT=setTimeout(step,dwell)})()};
+
+
+/* holograms */
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.4});
+document.querySelectorAll("[data-holo]").forEach(h=>{hio.observe(h);h.addEventListener("pointermove",e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*6}deg)`});h.addEventListener("pointerleave",()=>h.style.transform="")});
 
 /* ---------- labs ---------- */
 function setup(c){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x,w,h}}
