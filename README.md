@@ -23,7 +23,7 @@ All demos use simulated practice data. / Tutti i demo usano dati simulati di pro
 | | |
 |---|---|
 | Target roles | Supply Chain Analyst · Inventory Analyst · Demand & Supply Planner · Allocation & Replenishment Planner · Power BI / BI Analyst |
-| Location | Based in Cressa (Novara), Italy — open to relocate anywhere in Italy |
+| Location | Based in Cressa (Novara), Italy — open to relocation across Europe (remote, hybrid or on-site) |
 | Availability | Immediate · Authorized to work in Italy · On-site, hybrid or remote |
 | Languages | English fluent · Italian A2, improving · Urdu native · Hindi advanced |
 
@@ -90,8 +90,8 @@ reportistica Power BI / BI.
 - Intelligenza artificiale applicata ai dati
 
 Basato a Cressa (Novara), autorizzato a lavorare in Italia,
-disponibilità immediata e disponibilità a trasferirsi ovunque
-in Italia. Inglese fluente; italiano A2 in miglioramento.
+disponibilità immediata. Aperto a ruoli da remoto, ibridi o in sede
+in Europa e disponibile a trasferirsi per la giusta opportunità. Inglese fluente; italiano A2 in miglioramento.
 Portfolio: https://abrar-hussain510.github.io/Power-BI-Portfolio/
 
 ---
